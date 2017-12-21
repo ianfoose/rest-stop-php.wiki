@@ -1,5 +1,3 @@
-## API File
-
 This file is where all the magic happens.  
 
 Configuration of this file is important and unitented changes or modifcations to some parts may throw errors.  
