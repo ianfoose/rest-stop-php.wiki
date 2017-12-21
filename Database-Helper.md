@@ -1,5 +1,3 @@
-## DataHelper
-
 The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform databse operations. 
 
 ### Create a new DatabaseHelper Instance  
