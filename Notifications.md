@@ -1,5 +1,3 @@
-### Notifications
-
 This class provides a simple way to send emails and push notifications.
 
 ## Setup
