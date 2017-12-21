@@ -1,5 +1,3 @@
-### IP Services
-
 IP Services are used for tracking of clients, sucha as source IP address and what client is being used.  
 IP Services gets the info and can store and retrieve the info.
 
