@@ -1,5 +1,3 @@
-## Output Types
-
 Currently the only output type supported is JSON.  
 
 To specify an output type, include it in your header by setting the content  
