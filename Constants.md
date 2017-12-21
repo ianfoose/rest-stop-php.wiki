@@ -1,5 +1,3 @@
-### Constants
-
 Located in the ```Constants.php``` file are the table names and a few other configuration strings required for the framework.  
 
 While most are required some are optional.
