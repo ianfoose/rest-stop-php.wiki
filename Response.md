@@ -1,6 +1,4 @@
-## API Response
-
-The API Response class is used mainly to return custom responses  
+The Response class is used mainly to return custom responses  
 consiting of a status code other than 200 and or a non standard payload.  
 The response object also allows you to send back data as well as a  
 manual response code.
