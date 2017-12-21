@@ -1,5 +1,3 @@
-## Utilities
-
 Contains formatting utilities for different data types.  
 
 ### Dates
