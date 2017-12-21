@@ -1,5 +1,3 @@
-## User Tokens
-
 Located under 'api_utilities' the 'TokenServices' class provides a means for generation, retrevial and validation of tokens/refresh tokens.
 
 ### Setup
