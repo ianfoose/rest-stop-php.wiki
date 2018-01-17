@@ -20,7 +20,11 @@ Requires an instance object of ```IPServices``` class.
 ## Save Visitor
 
 ```php
-$ipServices->logVistitor();
+try {
+    $ipServices->logVistitor();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
 ## Get Visitor Logs
@@ -29,11 +33,19 @@ Method can be called without any paramters and should be if being called the fir
 Method takes parameters, ```$sinceID```,```$maxID```, and ```$limit```
 
 ```php
-$logs = $ipServices->getVisitors();
+try {
+    $logs = $ipServices->getVisitors();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
 ## Get a Visitor
 
 ```php
-$visitor = $ipServices->getVisitor($logID);
+try {
+    $visitor = $ipServices->getVisitor($logID);
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
