@@ -73,9 +73,25 @@ try {
 
 ### Get Templates
 
+All parameters are optional.  If you  
+would like to fetch all or this is your  
+first time fetching, then leave all empty.
+
+The first parameter is the sinceID, the id  
+of the last item.  
+
+The second parameter is the maxID, the maximum  
+that you want to go.  
+
+The third parameter is the limit, how many  
+you want.
+
+The fourth and final parameter is the deleted status.  
+Set this accordingly to filter out templates.
+
 ```php
 try {
-
+    $templates = $emailServices->getTemplates();
 } catch(Exception $e) {
     echo $e->getMessage();
 }
@@ -83,240 +99,113 @@ try {
 
 ### Get total number of templates
 
-```php
+The only parameter is optional and  
+filters out deleted email templates.  
 
+Setting this to '1' gets only deleted and  
+'0' only active, leaving blank fetches all.
+
+```php
+try {
+    echo 'Total: '.$emailServices->getTotalEmailTemplates();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
 ### Delete a Template
 
-```php
+The first parameter is the templateID,  
+the id of the template.  
 
+The second and optional parameter is the  
+user ID.
+
+```php
+try {
+    $emailServices->deleteTemplate(5839823, 3437);
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
+### Template Filling
 
-<?php
+To fill a template provide the body from a template object  
+or custom a valid string and a key value array containing  
+the values to be filled.  
 
-	
+Note: The key value array can contain optional values, if they  
+are not found in the template they are skipped without error.
 
+```php
+try {
+    $tokens = ['First_Name'=>'John','Last_Name'=>'Smith'];
+    $template = $template['body'];
 
-	
-	/**
-	* Deletes an email template
-	*
-	* @param $templateID int Template id
-	* @return string | Exception
-	*/
-	public function deleteTemplate($templateID) {
-		if(!empty(EMAIL_TEMPLATES)) {
-			if(self::$dataHelper->find('*','id,deleted',$templateID.',0',EMAIL_TEMPLATES,'Email Template')) {
-				if(self::$dataHelper->query("UPDATE ".EMAIL_TEMPLATES." SET deleted='1' WHERE id=:id",array(':id'=>$templateID))) {
-					return 'Template Deleted';
-				}
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception("Email Templates Table does not exist", 500);
-	}
-
-	
-	* Gets total number of email templates
-	*
-	* @param $deleted string Deleted Status
-	* @return int
-	*/
-	public function getTotalEmailTemplates($deleted) {
-		$queryString = "SELECT id FROM ".EMAIL_TEMPLATES;
-
-		$params = array();
-
-		if(!empty($deleted)) {
-			$queryString .= " AND deleted=:d";
-			$params[':d'] = $deleted;
-		}
-
-		if($r = self::$dataHelper->query($queryString,$params)) {
-			return $r->rowCount();
-		}
-		throw new Exception(self::$dataHelper->errorMessage, self::$dataHelper->errorCode);
-	}
-
-	/**
-	* Gets templates
-	*
-	* @param $sinceID int Since ID
-	* @param $maxID int Max ID
-	* @param $deleted string Deleted status
-	* @return array | exception
-	*/
-	public function getTemplates($sinceID=0, $maxID=0, $limit, $deleted) {	
-		if(!empty(EMAIL_TEMPLATES)) {
-			$o = self::$dataHelper->getOffset($sinceID,$maxID,EMAIL_TEMPLATES,'id',$limit);
-		
-			$queryString = "SELECT * FROM ".EMAIL_TEMPLATES.' WHERE ';
-
-			if(!empty($deleted)) 
-				$queryString .= 'deleted='.$deleted.' AND ';
-
-			if($result = self::$dataHelper->query($queryString.$o[0],$o[1])) {
-				$templates = array();
-
-				while($temp = $result->fetch()) {
-					$templates[] = $this->getTemplateData($temp);
-				}
-
-				return $templates;
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception("Email Templates Table does not exist", 500);
-	}
-
-	/**
-	* Gets data for a template object
-	*
-	* @param object $template Email Template object
-	* @return object
-	*/
-	public function getTemplateData($template) {
-		if(!empty($template['date']))
-			$template['string_date'] = formatDate($template['date']);
-
-		//if(!empty(@$template['body']))
-			//$template['body'] = htmlspecialchars_decode($template['body'], ENT_QUOTES);
-
-		return $template;
-	}
-
-	/**
-	* Fills out an email template with supplied tokens
-	*
-	* @param array $tokens Tokens to fill
-	* @param $template string Email template to fill out
-	* @return string | exception 
-	*/
-	public static function fillTemplate($tokens, $template) {
-		if(!empty($tokens) && !empty($template)) {
-			$pattern = '{{%s}}';
-		
-			$map = array();
-
-			foreach ($tokens as $var => $value) {
-				$map[sprintf($pattern, $var)] = $value;
-			}
-
-			return $output = strtr($template, $map);
-		} else {
-			throw new Exception('Template and or Tokens cannot be empty', 500);
-		}
-	}
-
-	// subscirbers
-
-	/**
-	* Gets the total number of email subscribers
-	*
-	* @param $unsubscribed string Unsibscribe status
-	* @return int | exception
-	*/
-	public function getEmailSubscriptionTotal($unsubscribed) {
-		if(!empty(EMAIL_SUBSCRIPTIONS)) {
-			$queryString = "SELECT id FROM ".EMAIL_SUBSCRIPTIONS;
-
-			if(!empty(@$unsubscribed)) {
-				if($unsubscribed == '1' || $unsubscribed == '0') {
-					$queryString .= ' WHERE subscriber='.$unsubscribed;
-				}
-			}
-
-			if($r = self::$dataHelper->query($queryString)) {
-				return $r->rowCount();
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception('Email subscriptions does not exist',500);
-	}
-
-	/**
-	* Gets email subscribers
-	*
-	* @param $sinceID int Since ID
-	* @param $maxID int Max ID
-	* @param $deleted string Deleted status
-	* @return array | Exception
-	*/
-	public function getEmailSubscribers($sinceID, $maxID, $deleted='') {
-		if(!empty(EMAIL_SUBSCRIPTIONS)) {
-			$queryString = "SELECT * FROM ".EMAIL_SUBSCRIPTIONS;
-
-			$o = self::$dataHelper->getOffset(getSinceID(),getMaxID(),EMAIL_SUBSCRIPTIONS,'id',35);
-			$deleted = getDeleted();
-	
-			if(!empty($deleted)) {
-				$queryString .= 'deleted=:d AND ';
-				$o[1][':d'] = $deleted;
-			}
-
-			if($r = self::$dataHelper->query($queryString.$o[0],$o[1])) {
-				$subs = array();
-
-				while($sub = $r->fetch()) {
-					$subs[] = getSubscriptionData($sub);
-				}
-
-				return $subs;
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception('Email subscriptions does not exist',500);
-	}
-
-	/**
-	* Gets subsciption data
-	*
-	* @param $sub object Subscription object
-	* @return object
-	*/
-	private function getSubscriptionData($sub) {
-		if(!empty($sub['date']))
-			$sub['string_date'] = formatDate($sub['date']);
-
-		return $sub;
-	}
-
-	/**
-	* Adds a email subscriber
-	*
-	* @param $email string Email to add
-	* @return string | exception
-	*/
-	public function addSubscriber($email) {
-		if(!empty(EMAIL_SUBSCRIPTIONS)) {
-			if($r = self::$dataHelper->find('id','email',$email,EMAIL_SUBSCRIPTIONS)) {
-				if(self::$dataHelper->query('UPDATE '.EMAIL_SUBSCRIPTIONS." SET subscriber='1' WHERE id=".$r['id'])) {
-					return 'Subscribed';
-				}
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception('Email subscriptions does not exist',500);
-	}
-
-	/**
-	* Removes an email subscriber
-	*
-	* @param $email string Email to remove
-	* @return string | exception
-	*/
-	public function removeSubscriber($email) {
-		if(!empty(EMAIL_SUBSCRIPTIONS)) {
-			if($r = self::$dataHelper->find('id','email',$email,EMAIL_SUBSCRIPTIONS)) {
-				if(self::$dataHelper->query('UPDATE '.EMAIL_SUBSCRIPTIONS." SET subscriber='0' WHERE id=".$r['id'])) {
-					return 'Unsubscribed';
-				}
-			}
-			throw new Exception(self::$dataHelper->errorMessage,self::$dataHelper->errorCode);
-		}
-		throw new Exception('Email subscriptions does not exist',500);
-	}
+    $emailServices->fillTemplate($tokens,$template);
+} catch(Exception $e) {
+    echo $e->getMessage();
 }
-?>
+```
+
+## Subscriptions
+
+### Get Total Number of Subscribers
+
+The only parameter is optional and is used to  
+filter out the inactive subscriptions.
+
+```php
+try {
+    $emailServices->getEmailSubscriptionTotal();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
+```
+
+### Get Email Subscribers
+
+All parameters are optional.  If you  
+would like to fetch all or this is your  
+first time fetching, then leave all empty.
+
+The first parameter is the sinceID, the id  
+of the last item.  
+
+The second parameter is the maxID, the maximum  
+that you want to go.  
+
+The third parameter is the limit, how many  
+you want.
+
+The fourth and final parameter is the deleted status.  
+Set this accordingly to filter out subscribers.
+
+```php
+try {
+    $emailServices->getEmailSubscribers();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
+```
+
+### Add an Email Subscriber
+
+```php
+try {
+    $emailServices->ddSubscriber('johnsmith@example.com');
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
+```
+
+### Remove an Email Subscriber
+
+```php
+try {
+    $emailServices->removeSubscriber('johnsmith@example.com');
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
+```
