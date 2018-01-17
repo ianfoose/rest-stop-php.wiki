@@ -9,7 +9,7 @@ When setting a standard HTTP Response code, no error message is
 needed if you don't want to override the default message.
 
 ```php
-  $response = new Response(304);
+$response = new Response(304);
 ```
 
 ### Response and Data
