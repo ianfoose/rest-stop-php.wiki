@@ -32,28 +32,59 @@ try {
 }
 ```
 
-### Search Error
+### Search Errors
+
+The only parameter is the query string.
 
 ```php
-
+try {
+    ErrorLogger::searchErrors('400 Error');
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
-### Get Number of Errors
+### Get Total Number of Errors
+
+The only parameter is optional is the  
+deleted filter.  '1' for deleted, '0' for  
+active and empty for everything.
 
 ```php
-
+try {
+    ErrorLogger::getNumberOfErrors();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
 ### Get Errors
 
-```php
+All parameters are optional,
+
+The first is the sinceID, the starting ID,  
+The second id the maxID, the maxmimun ID to  
+fetch, the third is the limit, how many results,  
+and the last is the deleted filter.
 
 ```php
+try {
+    $errors = ErrorLogger::getErrors();
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
+```
 
 ### Get an Error
 
-```php
+The only parameter is the error ID.
 
+```php
+try {
+    ErrorLogger::getError(783473);
+} catch(Exception $e) {
+    echo $e->getMessage();
+}
 ```
 
 ### Delete an Error
@@ -64,6 +95,6 @@ The only parameter is the ```$errorID```.
 try {
     ErrorLogger::deleteError(12345);
 } catch(Exception $ex) {
-    echo 'An error occurred';
+    echo $e->getMessage();
 }
 ```
