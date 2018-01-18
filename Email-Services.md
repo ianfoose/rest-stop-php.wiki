@@ -131,12 +131,9 @@ try {
 
 ### Template Filling
 
-To fill a template provide the body from a template object  
-or custom a valid string and a key value array containing  
-the values to be filled.  
+To fill a template provide the body from a template object or custom a valid string and a key value array containing the values to be filled.  
 
-Note: The key value array can contain optional values, if they  
-are not found in the template they are skipped without error.
+Note: The key value array can contain optional values, if they are not found in the template they are skipped without error.
 
 ```php
 try {
@@ -153,8 +150,7 @@ try {
 
 ### Get Total Number of Subscribers
 
-The only parameter is optional and is used to  
-filter out the inactive subscriptions.
+The only parameter is optional and is used to filter out the inactive subscriptions.
 
 ```php
 try {
@@ -166,21 +162,16 @@ try {
 
 ### Get Email Subscribers
 
-All parameters are optional.  If you  
-would like to fetch all or this is your  
+All parameters are optional.  If you would like to fetch all or this is your  
 first time fetching, then leave all empty.
 
-The first parameter is the sinceID, the id  
-of the last item.  
+The first parameter is the sinceID, the id of the last item.  
 
-The second parameter is the maxID, the maximum  
-that you want to go.  
+The second parameter is the maxID, the maximum that you want to go.  
 
-The third parameter is the limit, how many  
-you want.
+The third parameter is the limit, how many you want.
 
-The fourth and final parameter is the deleted status.  
-Set this accordingly to filter out subscribers.
+The fourth and final parameter is the deleted status.  Set this accordingly to filter out subscribers.
 
 ```php
 try {
