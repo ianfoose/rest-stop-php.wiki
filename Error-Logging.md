@@ -15,14 +15,11 @@ All methods are called statically and throw exceptions on error.
 
 ### Log an error
 
-The first parameter is the ```Code```, this can be an HTTP  
-Status code or a custom error code.
+The first parameter is the ```Code```, this can be an HTTP Status code or a custom error code.
 
-The second parameter is the ```Description```, this is what went  
-wrong and can be technical in nature.
+The second parameter is the ```Description```, this is what went wrong and can be technical in nature.
 
-The third and last parameter is the ```Message```, this is usually  
-a user facing error message, but can be technical. 
+The third and last parameter is the ```Message```, this is usually a user facing error message, but can be technical. 
 
 ```php
 try {
@@ -46,9 +43,7 @@ try {
 
 ### Get Total Number of Errors
 
-The only parameter is optional is the  
-deleted filter.  '1' for deleted, '0' for  
-active and empty for everything.
+The only parameter is optional is the deleted filter.  '1' for deleted, '0' for active and empty for everything.
 
 ```php
 try {
