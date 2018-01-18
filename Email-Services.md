@@ -10,11 +10,9 @@ All methods must be called from an ```EmailServices``` Object.
 
 The first parameter is the name of the template.  
 
-The second is the template text itself, most of   
-the time this is HTML or some other markup language.
+The second is the template text itself, most of the time this is HTML or some other markup language.
 
-The third and final parameter is the id of the user  
-creating the template.  If a user accounting system is  
+The third and final parameter is the id of the user creating the template.  If a user accounting system is  
 not being used then any value can be passed in or left empty.
 
 ```php
@@ -73,21 +71,15 @@ try {
 
 ### Get Templates
 
-All parameters are optional.  If you  
-would like to fetch all or this is your  
-first time fetching, then leave all empty.
+All parameters are optional.  If you would like to fetch all or this is your first time fetching, then leave all empty.
 
-The first parameter is the sinceID, the id  
-of the last item.  
+The first parameter is the sinceID, the id of the last item.  
 
-The second parameter is the maxID, the maximum  
-that you want to go.  
+The second parameter is the maxID, the maximum that you want to go.  
 
-The third parameter is the limit, how many  
-you want.
+The third parameter is the limit, how many you want.
 
-The fourth and final parameter is the deleted status.  
-Set this accordingly to filter out templates.
+The fourth and final parameter is the deleted status.  Set this accordingly to filter out templates.
 
 ```php
 try {
@@ -99,11 +91,9 @@ try {
 
 ### Get total number of templates
 
-The only parameter is optional and  
-filters out deleted email templates.  
+The only parameter is optional and filters out deleted email templates.  
 
-Setting this to '1' gets only deleted and  
-'0' only active, leaving blank fetches all.
+Setting this to '1' gets only deleted and '0' only active, leaving blank fetches all.
 
 ```php
 try {
@@ -115,11 +105,9 @@ try {
 
 ### Delete a Template
 
-The first parameter is the templateID,  
-the id of the template.  
+The first parameter is the templateID, the id of the template.  
 
-The second and optional parameter is the  
-user ID.
+The second and optional parameter is the user ID.
 
 ```php
 try {
