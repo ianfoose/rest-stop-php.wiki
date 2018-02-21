@@ -122,3 +122,34 @@ if($dataHelper->beginTransaction()) {
 }
 echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
 ```
+
+### Partial Response
+
+When a partial responses is needed all you have to do is pass in the string with the fields from your request.  These fields directly relate to fields in the database, if you would like them to be different then you must validate them before sending them with a query.  The parsePartialResponse function will return an array, sometimes multidimensional depending on if you have nested data.  
+
+To access the root fields of a parsed partial response string, access them at the '0' index.
+
+```php
+$fields = 'id,name,age,email';
+
+$dataHelper->parsePartialResponse($fields);
+```
+
+## Nested Data 
+
+Some objects fetched from the database may contain nested data objects, such as retrieving logs for a user as well as the user info.  If you wanted to specify what user info to get as well as what log info to get all you have to do is use '.' syntax on the log object, the root object will never use dot syntax.
+
+Example
+
+```php
+$fields = 'id,name,age,email,logs.ip,logs.date';
+```
+
+To access them after parsing, the array key is the common object, in this case "logs".
+
+```php
+
+// will return array of fields for 'logs' object
+print_r($parsedFields['logs']);
+
+```
