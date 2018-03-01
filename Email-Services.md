@@ -173,7 +173,7 @@ try {
 
 ```php
 try {
-    $emailServices->ddSubscriber('johnsmith@example.com');
+    $emailServices->addSubscriber('johnsmith@example.com');
 } catch(Exception $e) {
     echo $e->getMessage();
 }
