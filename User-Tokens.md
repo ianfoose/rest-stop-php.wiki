@@ -64,7 +64,7 @@ This method returns an array with a new token and refresh token if all condition
 
 ```php
 try {
-  $tokenSet = $tokenServices::refreshToken($token);
+  $tokenSet = $tokenServices->refreshToken($token);
   
   echo $tokenSet['token']; // new token
   echo $tokenSet['refresh_token']; // new refresh token
