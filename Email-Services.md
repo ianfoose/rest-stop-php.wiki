@@ -8,15 +8,14 @@ All methods must be called from an ```EmailServices``` Object.
 
 ### Create a Template
 
-The first parameter is the name of the template.  
-
-The second is the template text itself, most of the time this is HTML or some other markup language.
-
-The third and final parameter is the id of the user creating the template.  If a user accounting system is  
+Parameters:
+* name of the template.  
+* template text itself, most of the time this is HTML or some other markup language.
+* id of the user creating the template.  If a user accounting system is  
 not being used then any value can be passed in or left empty.
 
 ```php
-try{
+try {
     $emailServices->createTemplate('Default Template', '<body>template body</body>', 57575);
 } catch(Exception $e) {
     echo $e->getMessage;
@@ -25,10 +24,10 @@ try{
 
 ### Edit a Template
 
-The first parameter is the template id,  
-the second parameter is the template name,  
-the third is the template body, and the    
-last is the user id, which is optional.
+* template id,  
+* template name,  
+* template body, and the    
+* user id, which is optional.
 
 ```php
 try {
@@ -40,12 +39,12 @@ try {
 
 ### Template Edits
 
-The first parameter is the template id,  
-The second parameter is the since id,  
-the third parameter is the max id,  
-the fourth parameter is the limit,  
-and the last parameter is the deleted   
-option.  
+Parameters:
+* template id,  
+* since id,  
+* max id,  
+* fetch limit,  
+* deleted (Optional) default is everything  
 
 The only required parameter is the template id.
 
@@ -73,13 +72,10 @@ try {
 
 All parameters are optional.  If you would like to fetch all or this is your first time fetching, then leave all empty.
 
-The first parameter is the sinceID, the id of the last item.  
-
-The second parameter is the maxID, the maximum that you want to go.  
-
-The third parameter is the limit, how many you want.
-
-The fourth and final parameter is the deleted status.  Set this accordingly to filter out templates.
+* sinceID, the id of the last item.  
+* maxID, the maximum that you want to go.  
+* limit, how many you want.
+* deleted status.  Set this accordingly to filter out templates.
 
 ```php
 try {
