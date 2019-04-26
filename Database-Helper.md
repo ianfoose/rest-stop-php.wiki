@@ -1,4 +1,4 @@
-The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform databse operations. 
+The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform databse operations. If you are using the `APIHelper` Class
 
 ### Create a new DatabaseHelper Instance  
 
@@ -29,17 +29,23 @@ if($db = $dataHelper->getDB()) {
 Plain query.  
 
 ```php
-$dataHelper->query($queryString);
+try {
+    $dataHelper->query($queryString);
+} catch (Exception $e) {
+    // handle error
+}
 ```
 
 Get query result
 
 ```php
-if($result = $dataHelper->query("SELECT * FROM users")) {
-  $result = $result->fetch();
-  echo $result['id'];
-} else { // error
-  echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
+try {
+    $result = $dataHelper->query("SELECT * FROM users");
+    
+    $result = $result->fetch();
+    echo $result['id']; 
+} catch (Exception $e) {
+    echo $e->getMessage();
 }
 ```
 
@@ -48,28 +54,18 @@ if($result = $dataHelper->query("SELECT * FROM users")) {
 to prevent SQL injections, use the parameters array to pass parameters to the query.
 
 ```php
-if($result = $dataHelper->query("SELECT * FROM users WHERE id=:id",array(':id'=>1)) {
-  $result = $result->fetch();
-  echo $result['id'];
-} else { // error
-  echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
+try {
+    $result = $dataHelper->query("SELECT * FROM users WHERE id=:id",array(':id'=>1);
+    $result = $result->fetch();
+    echo $result['id'];
+} catch (Exception $e) {
+
 }
 ```
 
-### Error Handling
 
-To access error data, use the ```errorCode``` property for the associated HTTP status code for the error and  
-the ```errorMessage``` for a an description.  
 
-```php
-if($result = $dataHelper->query($queryString,$params)) {
-  $result->fetch();
-} else {
-  echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
-}
-```
-
-If the constants for Error Logging are enabled in ```Constants.php```  
+If the Error Logging is enabled in your `configs.json` file
 then error logging will work automatically. 
 
 Finding one row of data,
@@ -77,10 +73,14 @@ Finding one row of data,
 To find a single row of data use the 'find' method.
 
 ```php
-if($dataHelper->find('*','id',$id,$tableName,'Not found message')) {
-  echo 'item exists';
-} else {
-  echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
+try {
+    if($dataHelper->find('*',array('id' => $id), $tableName,'Not found message')) {
+        echo 'Item exists';
+    } else {
+        echo 'Item does not exist';
+    }
+} catch (Exception $e) {
+    echo $e->getMessage();
 }
 ```
 
@@ -109,18 +109,20 @@ $dataHelper->commit();
 If a transaction is started and a query fails, the 'DataabseHelper' class with perform a rollback automatically.
 
 ```php
-if($dataHelper->beginTransaction()) {
-  if($users = $dataHelper->query("SELECT id FROM users")) {
+try {
+    $dataHelper->beginTransaction();
+    $users = $dataHelper->query("SELECT id FROM users");
+     
     while($user = $users->fetch()) {
-      if($dataHelper->query("DELETE FROM useres WHERE id=:id",array(':id'=>$user['id']))) {
-        if($dataHelper->commit()) {
-          echo 'Query Successful';
-        }
-      }
+        if($dataHelper->query("DELETE FROM useres WHERE id=:id",array(':id'=>$user['id']))) {
+            if($dataHelper->commit()) {
+                echo 'Query Successful';
+            }
+        }    
     }
-  }
+} catch (Exception $e) {
+    echo $e->getMessage();
 }
-echo 'Code: '.$dataHelper->errorCode.' '.$dataHelper->errorMessage;
 ```
 
 ### Partial Response
