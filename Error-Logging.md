@@ -42,6 +42,7 @@ try {
 ### Exposed Routes:
 
 * ```GET /errors``` **Parameters:** sinceID, maxID, limit, deleted
+* ```GET /error/:id``` **Paramters:** Id
 * ```GET /errors/count/number``` **Parameters:** deleted
 * ```GET /errors/search/:query``` **Paramters:** offset
 * ```DELETE /error/:id``` 
@@ -118,7 +119,7 @@ try {
 
 ### Delete an Error
 
-Deletes an error.
+Deletes an error, this performs a soft delete only.  **(Coming Soon: Hard Deletes)**
 
 The only parameter is the ```$errorID```.
 
