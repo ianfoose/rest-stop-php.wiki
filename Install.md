@@ -1,9 +1,23 @@
 ## Use
 
 Deploy the contents of the directory, v1 folder and the .htaccess file into the host of your choice.  
-The .htaccess file is important to make the api work.
+The .htaccess file is important to make the API routing work.
+
+**NOTE:** Sometimes the .htaccess file does not get copied over and you have to create it on your server, also check that your Web server supports htaccess files and that they are enabled in the settings.
+
+More Info: 
 
 ### Install
 
-To make sure that all features are fully functional, build a database and run the script ```default_database.sql```  
+1. Create a database and credentials and run the script ```default_database.sql`
 in that database to build the required data tables for he framework.
+2. Configure `config.json` and set your environment variables and database credentials and other keys.
+3. Test the default endpoint `GET /`, you should get the name of your API back.
+
+For Production:
+
+When deploying to production it is important to make sure that htaccess works and that you can access your API endpoints, it's also important to set the "environment" key in your config file to "production" to enable logging and disable error output to the client;
+
+For Development:
+
+You can typically set the "environment" key to "development" in your config file while developing.
