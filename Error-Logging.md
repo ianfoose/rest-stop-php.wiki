@@ -1,29 +1,63 @@
-To use error logging, be sure to set the conection information  
-in ```Constants.php```.
-
-The class ```DatabaseHelper``` automatically uses this class to log  
-errors if the correct constants and database are setup.
+# ErrorLogger
 
 ## Setup
+
+### API Setup
+
+To automatically use error logging, be sure to set the connection information  
+in ```config.json``` and set error logging to "true".
+
+NOTE: Error logging is disabled by default in "development" but it can be overridden.
+
+The class ```DatabaseHelper``` automatically uses this class to log  
+errors if the correct configs and database are setup.
+
+### Database Setup
 
 To build your database for error logging, first create a database or use an existing one.  
 Then run the provided script, ```error_log.sql```, to create the table for error logging.
 
 ## Use
 
-All methods are called statically and throw exceptions on error.
+All database errors are logged automatically if using the ```DataHelper``` Class but you can use this class to log other error types as well.
 
-### Log an error
+To use manually you must create an instance of the class.
 
-The first parameter is the ```Code```, this can be an HTTP Status code or a custom error code.
+```php
+$ErrorLogger = new ErrorLogger();
+```
 
-The second parameter is the ```Description```, this is what went wrong and can be technical in nature.
+### API Expose
 
-The third and last parameter is the ```Message```, this is usually a user facing error message, but can be technical. 
+To use this class unmodified in your API you can simply create a new instance in your `api.php` file and pass `true` in the constructor and it will now be available to your API.
 
 ```php
 try {
-    ErrorLogger::logError(500,"An invalid SSL certificate was detected.","A network error occurred.");
+    new ErrorLogger(true);
+} catch ($e) {
+    // handle error
+}
+```
+
+### Exposed Routes:
+
+* ```GET /errors``` **Parameters:** sinceID, maxID, limit, deleted
+* ```GET /errors/count/number``` **Parameters:** deleted
+* ```GET /errors/search/:query``` **Paramters:** offset
+* ```DELETE /error/:id``` 
+
+### Log an error
+This method logs an error
+
+Parameters:
+
+* ```$code``` if the error code, this can be an HTTP Status code or a custom error code.
+* ```$description``` this is what went wrong and can be technical in nature.
+* ```$message``` this is usually a user facing error message, but can be technical.
+
+```php
+try {
+    $ErrorLogger->logError(500,"An invalid SSL certificate was detected.","A network error occurred.");
 } catch(Exception $ex) {
     echo 'An error occurred';
 }
@@ -84,12 +118,14 @@ try {
 
 ### Delete an Error
 
+Deletes an error.
+
 The only parameter is the ```$errorID```.
 
 ```php
 try {
-    ErrorLogger::deleteError(12345);
-} catch(Exception $ex) {
+    $ErrorLogger->deleteError(12345);
+} catch(Exception $e) {
     echo $e->getMessage();
 }
 ```
