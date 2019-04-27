@@ -33,6 +33,21 @@ Manually:
 $apiHelper = new APIHelper($customConfigPath);
 ```
 
+This class will automatically set up some environment variables if they are specified in your `config.json`, these variables are,
+
+* Timezone
+* Environment
+* Error Logging
+* Database Tables names
+
+For more info see **link to config.json** for all available properties and acceptable values.
+
+The only publicly accessible variables are:
+
+* `$dataHelper` the pre configured `DatabaseHelper` Class
+* '$configs` your API configs
+* `$tables` your database table names, specified by you, **NOTE:** if you do not specify any table names the required names will be automatically inserted for you.
+
 ## Utilities
 
 Contains formatting utilities for different data types.  
