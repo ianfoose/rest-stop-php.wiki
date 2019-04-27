@@ -21,3 +21,9 @@ When deploying to production it is important to make sure that htaccess works an
 For Development:
 
 You can typically set the "environment" key to "development" in your config file while developing.
+
+### URL Rewriting
+
+To ensure that API routing works properly you need URL Rewriting enabled, if using **Nginx** or **Apache** just make sure htaccess is enabled and use the .htaccess file.
+
+If using an **IIS** (Internet Information Services - Microsoft) then you will need to use the `web.config` file to configure your rewrite rules as IIS does not use htaccess.
