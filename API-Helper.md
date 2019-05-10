@@ -119,5 +119,3 @@ An int value for a bool.
 ```php
 $bool = getIntFromBool(true);
 ```
-
-## Partial Response
