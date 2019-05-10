@@ -1,5 +1,7 @@
 The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform databse operations. If you are using the `APIHelper` Class
 
+## Setup
+
 ### Create a new DatabaseHelper Instance  
 
 ```php
@@ -24,7 +26,7 @@ if($db = $dataHelper->getDB()) {
 }
 ```
 
-### Query The Dataabse
+## Query The Dataabase
 
 Plain query.  
 
@@ -59,16 +61,14 @@ try {
     $result = $result->fetch();
     echo $result['id'];
 } catch (Exception $e) {
-
+    // handle error
 }
 ```
-
-
 
 If the Error Logging is enabled in your `configs.json` file
 then error logging will work automatically. 
 
-Finding one row of data,
+### Finding one row of data
 
 To find a single row of data use the 'find' method.
 
@@ -84,21 +84,21 @@ try {
 }
 ```
 
-### Transactions
+## Transactions
 
-To start a transaction:
+### Start a transaction:
 
 ```php
 $dataHelper->beginTransaction();
 ```
 
-To rollback a transcation:
+### Rollback a transcation:
 
 ```php
 $dataHelper->rollback();
 ```
 
-To commit a transaction:
+### Commit a transaction:
 
 ```php
 $dataHelper->commit();
@@ -123,6 +123,26 @@ try {
 } catch (Exception $e) {
     echo $e->getMessage();
 }
+```
+
+### Pagination
+
+When fetching data from a table filtering is sometimes not enough, pagination is used to limit your result set to reduce bandwidth and data size.
+
+If you do not to filter by and explicit ID then use the mysql ```offset``` function.
+
+https://dev.mysql.com/doc/refman/8.0/en/select.html
+
+* $tableName - The name of the table that will be paginated (Required)
+* $id - The name of the column that will be tracked for pagination (Required)
+* $sinceID - The min id value to get 
+* $maxID - The max id value to get
+* $deleted - Deleted option, can b custom according to application needs
+* $limit - Fetch limit, default is 35 max limit is 1000
+* $order - MySQL order option, desc, asc, etc...
+
+```php
+$dataHelper->getOffset($tableName, 'id', $sinceID, $maxID, $deleted, $limit, $order);
 ```
 
 ### Partial Response
