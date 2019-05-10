@@ -80,12 +80,6 @@ A format can be passed as the second parameter for manual formating of the date.
 $stringDate = formatDate($date, 'Y-m-d');
 ```
 
-Time formatting
-
-```php
-
-```
-
 ### File Size
 
 The last parameter, 'suffix' is used for putting a readable suffix on, such as 'mb' or 'GB'.  
