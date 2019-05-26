@@ -27,3 +27,19 @@ You can typically set the "environment" key to "development" in your config file
 To ensure that API routing works properly you need URL Rewriting enabled, if using **Nginx** or **Apache** just make sure htaccess is enabled and use the .htaccess file.
 
 If using an **IIS** (Internet Information Services - Microsoft) then you will need to use the `web.config` file to configure your rewrite rules as IIS does not use htaccess.
+
+Sometimes the .htaccess file is not downloaded due to GitHub restrictions, if it's not present manually create it at the API root directory, save it as ```.htaccess```
+
+.htaccess body:
+```
+RewriteEngine On
+
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-l
+
+RewriteRule ^([^/]+)/([^/]+) $1/api.php [QSA,L]
+
+# for empty requests
+RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
+```
