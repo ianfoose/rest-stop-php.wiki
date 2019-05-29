@@ -43,3 +43,7 @@ RewriteRule ^([^/]+)/([^/]+) $1/api.php [QSA,L]
 # for empty requests
 RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 ```
+
+### Advanced Troubleshooting
+
+Sometimes with a fresh install of apache the API will return a 500 Internal Server Error, this is due to htaccess not being enabled under the configuration settings of apache.  First ensure that ```AllowOverride All``` is set under your root web directory section, also try enabling a2enmod, ```sudo a2enmod rewrite```
