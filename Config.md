@@ -21,14 +21,6 @@ A typical config.json
 	},
 	"environment": "development",
         "log_errors": true,
-	"error_logging": {
-		"type": "mysql",
-		"url": "localhost",
-		"port": 3306,
-		"username": "root",
-		"password": "root",
-		"database": "sakila",
-	},
 	"notifications": { },
 	"email": { },
 	"tokens": {
@@ -87,10 +79,16 @@ Example:
 
 `"user_log":"user_visit_log"`
 
-To use in the API Classes
+There are 2 ways to use in the API Classes
 
+The first is by accessing the tables array. 
 ```php 
 $this->tables['user_log']
+```
+
+The second is by calling the table name as a Constant, note that the table name is all upper-case.
+```php
+echo USER_LOG; // outputs user_log
 ```
 
 The table keys below are reserved for internal use, if using their associated classes you must not change the keys or else an Exception will be thrown. 
