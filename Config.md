@@ -7,20 +7,34 @@ A typical config.json
 ```
 {
 	"name": "My API",
+	"log_errors": true,
 	"database": {
 		"type": "mysql",
 		"url": "localhost",
 		"port": 3306,
-		"username": "root",
+		"user": "root",
 		"password": "root",
-		"database": "sakila",
+		"db": "sakila",
+		"limit": 40
+	},
+	"dev-database": {
+		"type": "mysql",
+		"url": "localhost",
+		"port": 3306,
+		"user": "root",
+		"password": "root",
+		"db": "sakila",
 		"limit": 40
 	},
 	"date": {
 		"timezone": "UTC"
 	},
 	"environment": "development",
-        "log_errors": true,
+	"development": {
+		"errors": true,
+		"display_warnings": false
+	},
+	"cors": "Access-Control-Allow-Origin: *",
 	"notifications": { },
 	"email": { },
 	"tokens": {
@@ -31,6 +45,7 @@ A typical config.json
 		"email_subscriptions": "email_subscriptions",
 		"tokens": "tokens",
 		"errors": "errors",
+		"uuid": "push_tokens",
 		"push_uuid": "push_tokens",
 		"traffic": "traffic_logs"
 	},
