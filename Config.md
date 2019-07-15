@@ -58,6 +58,19 @@ The name of your site or api, useful for logging and debugging.
 
 `"name": "My API"`
 
+## Database
+
+The database portion of the config file is used for connecting to the database.  Some options are optional while others are required.  When in development it is a best practice to have a database dedicated for development only, this may be hosted local or remote.  In order to access it all you have to do is copy the database block of JSON and change the key from "database" to "dev-database", the API will automatically use this is the environment key is set to "development.  If you are using the "dev-database" configs and only need to change a few properties such as the username and or DB host then just include the differences and the API will merge the development configs with the production configs.
+
+Parameters:
+- Type The database server type, mysql, oracle... 
+- URL The database host, localhost, FQDN...
+- Port The database port to connect on, leave blank for the default port.
+- User The database user to connect as.
+- Password The user's password to connect as.
+- DB The database that you will be accessing.
+- Limit The default fetch limit, this can be manually overridden if you send a manual query.
+		
 ## Environment
 
 The environment option provides an easy interface for deploying for production or debugging.  
