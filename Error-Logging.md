@@ -7,10 +7,10 @@
 To automatically use error logging, be sure to set the connection information  
 in ```config.json``` and set error logging to "true".
 
-NOTE: Error logging is disabled by default in "development" but it can be overridden.
+NOTE: Error logging is disabled by default in "development" but it can be overridden by setting your environment to log errors in development, more on that in the [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config).
 
 The class ```DatabaseHelper``` automatically uses this class to log  
-errors if the correct configs and database are setup.
+errors if the correct configs are setup.
 
 ### Database Setup
 
@@ -19,7 +19,7 @@ Then run the provided script, ```error_log.sql```, to create the table for error
 
 ## Use
 
-All database errors are logged automatically if using the ```DataHelper``` Class but you can use this class to log other error types as well.
+All database errors are logged automatically if using the ```DatabaseHelper``` Class but you can use this class to log other error types as well.
 
 To use manually you must create an instance of the class.
 
