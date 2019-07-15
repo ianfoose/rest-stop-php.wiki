@@ -40,7 +40,7 @@ This class will automatically set up some environment variables if they are spec
 * Error Logging
 * Database Tables names
 
-For more info see **link to config.json** for all available properties and acceptable values.
+For more info see [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config) for all available properties and acceptable values.
 
 The only publicly accessible variables are:
 
