@@ -70,7 +70,17 @@ Parameters:
 - Password The user's password to connect as.
 - DB The database that you will be accessing.
 - Limit The default fetch limit, this can be manually overridden if you send a manual query.
-		
+	
+## Date
+
+The time zone that will be used to format dates, the field is a mysql time zone type.
+	
+```json
+"date": { 
+    "timezone": "UTC" 
+}
+```
+
 ## Environment
 
 The environment option provides an easy interface for deploying for production or debugging.  
