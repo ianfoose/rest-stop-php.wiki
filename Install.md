@@ -24,11 +24,17 @@ You can typically set the "environment" key to "development" in your config file
 
 ### URL Rewriting
 
-To ensure that API routing works properly you need URL Rewriting enabled, if using **Nginx** or **Apache** just make sure htaccess is enabled and use the .htaccess file.
+To ensure that API routing works properly you need URL Rewriting enabled, Nginx, Apache and IIS all need different configurations for this to work.  For IIS and Apache the .htaccess or web.config file will need to place in the web root of the API directory location.
+
+### IIS
 
 If using an **IIS** (Internet Information Services - Microsoft) then you will need to use the `web.config` file to configure your rewrite rules as IIS does not use htaccess.
 
+### Apache
+
 Sometimes the .htaccess file is not downloaded due to GitHub restrictions, if it's not present manually create it at the API root directory, save it as ```.htaccess```
+
+Sometimes with a fresh install of apache the API will return a 500 Internal Server Error, this is due to htaccess not being enabled under the configuration settings of apache.  First ensure that ```AllowOverride All``` is set under your root web directory section, also try enabling a2enmod, ```sudo a2enmod rewrite```
 
 .htaccess body:
 ```
@@ -44,6 +50,9 @@ RewriteRule ^([^/]+)/([^/]+) $1/api.php [QSA,L]
 RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 ```
 
-### Advanced Troubleshooting
+### Nginx
 
-Sometimes with a fresh install of apache the API will return a 500 Internal Server Error, this is due to htaccess not being enabled under the configuration settings of apache.  First ensure that ```AllowOverride All``` is set under your root web directory section, also try enabling a2enmod, ```sudo a2enmod rewrite```
+**Coming Soon**
+
+
+
