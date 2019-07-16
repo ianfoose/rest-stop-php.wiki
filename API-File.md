@@ -40,13 +40,7 @@ $this->addAuthHandler('default', function($req, $res) {
     return true;
 });
 ```
-To secure your endpoint(s) refer to [Endpoint Security](To secure an endpoint, add a handler when constructing it.  If you pass `true` as the auth handler it will automatically use the default handler, if no default handler exists it will fail and prevent access to the endpoint.  You can also use a named handler such as `posts` or `secure` instead of `true`.
-
-```php
-Router::get('/test', function($req, $res) {
-    $res->output('This is a secured endpoint');
-}, true);
-``` ) on the endpoints page.
+To secure your endpoint(s) refer to [Endpoint Security](https://github.com/ianfoose/php-rest-api/wiki/Endpoints#secure-endpoints) To secure an endpoint, add a handler when constructing it.  If you pass `true` as the auth handler it will automatically use the default handler, if no default handler exists it will fail and prevent access to the endpoint.  You can also use a named handler such as `posts` or `secure` instead of `true`.
 
 ## Finally
 
