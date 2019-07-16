@@ -27,7 +27,7 @@ Router::all('/',function() {
 });
 ```
 
-## API Security
+## Auth Handlers
 
 In order to ensure that your API is secure it's important to lock down your endpoints to be used only by authenticated parties.  If some endpoints are public you can implement other rate limiting methods such as IP based restrictions.
 
