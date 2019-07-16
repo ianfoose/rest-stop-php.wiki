@@ -60,10 +60,10 @@ $api->run();
 
 ## Troubleshooting
 
-If you are having trouble accessing the API it could be for a few reasons, ensure that your root directory and API directory has correct permissions for the WebServer to host it.  Also ensure that the [URL Rewriting](https://github.com/ianfoose/php-rest-api/wiki/Install) is working correctly.
+If you are having trouble accessing the API it could be for a few reasons, ensure that your root directory and API directory has correct permissions for the WebServer to host it.  Also ensure that the [URL Rewriting](https://github.com/ianfoose/php-rest-api/wiki/Install#url-rewriting) is working correctly.
 
 Another problem could be that your [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config) is not properly setup.  Certain fields such as database and environment need to be set correctly for the API to function.
 
-If you are running into an issue where you cannot load the API and you have changed the name of the root directory from `api`, then you will need to set the `base_url` key in the [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config) for the API to properly process requests.
+If you are running into an issue where you cannot load the API and you have changed the name of the root directory from `api`, then you will need to set the `base_url` key in the [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config#base-url) for the API to properly process requests.
 
 Refer to the [Install Guide](https://github.com/ianfoose/php-rest-api/wiki/Install) for more  assistance.
