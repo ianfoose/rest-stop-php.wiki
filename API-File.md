@@ -29,6 +29,27 @@ Router::all('/',function() {
 
 ## API Security
 
+In order to ensure that your API is secure it's important to lock down your endpoints to be used only by authenticated parties.  If some endpoints are public you can implement other rate limiting methods such as IP based restrictions.
+
+In the framework we have a system of "Auth Handlers" that handle authentication for subscribed endpoints, an endpoint can only be subscribe to one auth handler at a time, but multiple handlers can have the same auth function.
+
+The default auth handler that allows all request through, it is known as 'default'.
+```php
+$this->addAuthHandler('default', function($req, $res) {
+    // TODO: put token handling or other auth handling here
+    return true;
+});
+```
+
+To secure an endpoint, add a handler when constructing it.  If you pass `true` as the auth handler it will automatically use the default handler, if no default handler exists it will fail and prevent access to the endpoint.  You can also use a named handler such as `posts` or `secure` instead of `true`.
+
+```php
+Router::get('/test', function($req, $res) {
+    $res->output('This is a secured endpoint');
+}, true);
+``` 
+
+## Finally
 
 Finally...  Run the API!
 
