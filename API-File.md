@@ -1,6 +1,6 @@
-This file is where all the magic happens.  
+This file is where all the magic happens.  It is recommended that you use this file as an entry point for your API as using a custom one will require manual configuration changes.  If you must use a custom file you can include it and initiate the class to be available as an extension of the API.
 
-Configuration of this file is important and unintended changes or modifcations to some parts of the code or inheritance may throw errors.  
+Configuration of this file is important and unintended changes or modifications to some parts of the code or inheritance may throw errors.  
 
 The api.php file consists of a main class ```API``` which inherits from the ```APIHelper``` class.  
 
@@ -12,20 +12,7 @@ Construct the parent class.
 
 ```parent::__construct(); ```
 
-Also be sure to set the desired timezone, this is important for proper time formating.  
-By default it's set to UTC.
-
-
-
-Put any other routes in the constructor method of the class.
-
-A general catch all route for blank routes.
-
-```php
-Router::all('/',function() {
-  return 'My API';
-});
-```
+Put any other endpoints in the constructor method of the class or in another class and or file which will be included here.  For more information on endpoints, see the [Endpoints](https://github.com/ianfoose/php-rest-api/wiki/Endpoints) guide.
 
 ## Auth Handlers
 
@@ -45,6 +32,21 @@ To secure your endpoint(s) refer to [Endpoint Security](https://github.com/ianfo
 ## Finally
 
 Finally...  Run the API!
+
+Make sure that any included class or files are done so before running the API.
+
+Including Classes
+```php
+include('MyAPIClass.php');
+
+...
+
+// outside constructor, before running API
+new MyAPIClass();
+
+```
+
+This should be at the bottom of the file.
 
 ```php
 $api = new API();
