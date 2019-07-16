@@ -81,6 +81,14 @@ The time zone that will be used to format dates, the field is a mysql time zone 
 }
 ```
 
+## Base URL
+
+This configuration key is optional but needs to be set if you change the name of the root directory from `api` to something else.  The API will need this URL scheme to route requests correctly and you would set the key as follows.
+
+```json
+"base_url": "/my_api"
+```
+
 ## Environment
 
 The environment option provides an easy interface for deploying for production or debugging.  
