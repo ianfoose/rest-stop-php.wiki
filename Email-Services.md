@@ -6,7 +6,11 @@ All methods must be called from an ```EmailServices``` Object.
 
 ## Templates
 
+## Exposed API Routes
+
 ### Create a Template
+
+This method creates an Email Template in the database.
 
 Parameters:
 * name of the template.  
@@ -23,6 +27,8 @@ try {
 ```
 
 ### Edit a Template
+
+This edits an Email Template in the database.
 
 * template id,  
 * template name,  
@@ -85,7 +91,7 @@ try {
 }
 ```
 
-### Get total number of templates
+### Get Total Number of Templates
 
 The only parameter is optional and filters out deleted email templates.  
 
@@ -113,7 +119,7 @@ try {
 }
 ```
 
-### Template Filling
+### Template Substitution
 
 To fill a template provide the body from a template object or custom a valid string and a key value array containing the values to be filled.  
 
