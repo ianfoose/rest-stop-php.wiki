@@ -15,8 +15,6 @@ Construct the parent class.
 Also be sure to set the desired timezone, this is important for proper time formating.  
 By default it's set to UTC.
 
-## Cross Origin Support
-
 
 
 Put any other routes in the constructor method of the class.
