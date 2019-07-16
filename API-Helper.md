@@ -45,7 +45,7 @@ For more info see [Config File](https://github.com/ianfoose/php-rest-api/wiki/Co
 The only publicly accessible variables are:
 
 * `$dataHelper` the pre configured `DatabaseHelper` Class, accesible at ```self::$dataHelper```
-* '$configs` your API configs
+* `$configs` your API [configs](https://github.com/ianfoose/php-rest-api/wiki/Config)
 * `$tables` your database table names, specified by you, **NOTE:** if you do not specify any table names the required names will be automatically inserted for you.
 
 ## Utilities
