@@ -1,5 +1,3 @@
-# Database Schema
-
 While the API framework does nit fully manage your database server, it does make managing easier.  In the `sql` directory under each version folder you will find 2 main files, `database.sql` and `updates.sql`.  While these files are not required they aid in quickly creating your database and updating a production database to reflect any changes in your current API version.  The scripts on their own include the base database that the framework uses, but there is a section for you to add your schema or you can include another file with your scheme, however you are in charge of your database workflow.
 
 **NOTE:** Contents of these files can be modified and tables changed but you will have to manually reconfigure the API to use the changed values, if you just need to change table names you can use the tables field in the [config file](https://github.com/ianfoose/php-rest-api/wiki/Config) to set them. 
