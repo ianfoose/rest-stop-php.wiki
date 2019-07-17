@@ -3,6 +3,8 @@
 Deploy the contents of the directory, v1 folder and the .htaccess file into the host of your choice.  
 The .htaccess file is important to make the API routing work.
 
+The root directory is **api**, you may change this but will need to update the appropriate properties for this to work.
+
 **NOTE:** Sometimes the .htaccess file does not get copied over and you have to create it on your server, also check that your Web server supports htaccess files and that they are enabled in the settings.
 
 More Info: 
@@ -52,7 +54,7 @@ RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 
 ### Nginx
 
-**Coming Soon**
+For Nginx you will need to use the the location directive in the `api.conf` file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately.  
 
 
 
