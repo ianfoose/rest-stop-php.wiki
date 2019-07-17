@@ -18,15 +18,27 @@ Put any other endpoints in the constructor method of the class or in another cla
 
 In order to ensure that your API is secure it's important to lock down your endpoints to be used only by authenticated parties.  If some endpoints are public you can implement other rate limiting methods such as IP based restrictions.
 
-In the framework we have a system of "Auth Handlers" that handle authentication for subscribed endpoints, an endpoint can only be subscribe to one auth handler at a time, but multiple handlers can have the same auth function.
+In the framework we have a system of "Auth Handlers" that handle authentication for subscribed endpoints, an endpoint can only be subscribe to one Auth Handler at a time, but multiple handlers can have the same Auth Handler.
 
-The default auth handler that allows all request through, it is known as 'default'.
+The default Auth Handler, known as `default`, denies all requests for security, return `true` to allow api access, but the better solution is to deploy some sort of rate limiting or access control. 
+
 ```php
 $this->addAuthHandler('default', function($req, $res) {
     // TODO: put token handling or other auth handling here
-    return true;
+    return false; 
 });
 ```
+In some cases you will need the same Auth Handler for multiple Auth Handlers, to do this, pass an array of Auth Handler names instead of a single string.
+
+```php
+$this->addAuthHandler(array('default', 'posts'), function($req, $res) {
+    // TODO: put token handling or other auth handling here
+    return false; 
+});
+```
+
+**Note:**  Most of our included utility classes have an optional `exposeAPI` method which will create the API endpoints for you so you don't have to unless you need to override them.  Those Auth Handler names can be found in each respective utility class documentation under the API section. 
+
 To secure your endpoint(s) refer to [Endpoint Security](https://github.com/ianfoose/php-rest-api/wiki/Endpoints#secure-endpoints) To secure an endpoint, add a handler when constructing it.  If you pass `true` as the auth handler it will automatically use the default handler, if no default handler exists it will fail and prevent access to the endpoint.  You can also use a named handler such as `posts` or `secure` instead of `true`.
 
 ## Finally
