@@ -49,6 +49,9 @@ A typical config.json
 		"push_uuid": "push_tokens",
 		"traffic": "traffic_logs"
 	},
+        "table-compatibility": {
+            "table_name_key": "table_name"
+        },
 	"format": "json"
 }
 ```
@@ -105,18 +108,6 @@ When "production" is set error logging is enabled and errors are not sent to the
 
 `"environment": "production",`
 
-### Format
-
-The default format for API Responses.  The default is JSON but it can be set to another type such as XML.
-
-`"format": "json"`
-
-Accepted Formats
-
-* JSON
-* XML
-* CSV **(Coming Soon)**
-
 ### Tables
 
 This contains all of your table names in your database, of course this is optional for your tables but it provides a centralized mapping to your table names to avoid manual re factoring.
@@ -145,3 +136,14 @@ The table keys below are reserved for internal use, if using their associated cl
 * errors - ErrorLogger
 * traffic - IPServices
 
+### Format
+
+The default format for API Responses.  The default is JSON but it can be set to another type such as XML.
+
+`"format": "json"`
+
+Accepted Formats
+
+* JSON
+* XML
+* CSV **(Coming Soon)**
