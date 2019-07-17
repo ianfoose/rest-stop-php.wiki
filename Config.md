@@ -136,7 +136,7 @@ The table keys below are reserved for internal use, if using their associated cl
 * errors - ErrorLogger
 * traffic - IPServices
 
-### Format
+### Output Format
 
 The default format for API Responses.  The default is JSON but it can be set to another type such as XML.
 
