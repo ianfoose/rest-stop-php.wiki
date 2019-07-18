@@ -54,7 +54,7 @@ RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 
 ### Nginx
 
-For Nginx you will need to use the the location directive in the `api.conf` file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately.  
+For Nginx you will need to use the the location directive in the `api.conf` file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately.  Add the location directive under your `http` and `server` directive.  
 
 
 
