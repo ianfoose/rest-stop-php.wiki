@@ -108,6 +108,10 @@ When "production" is set error logging is enabled and errors are not sent to the
 
 `"environment": "production",`
 
+### HTTP Status Codes
+
+
+
 ### Tables
 
 This contains all of your table names in your database, of course this is optional for your tables but it provides a centralized mapping to your table names to avoid manual re factoring.
