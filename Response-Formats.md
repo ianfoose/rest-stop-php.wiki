@@ -5,6 +5,7 @@ The only supported formats at the moment are JSON, XML and text, you can set a d
 * JSON
 * XML
 * Text
+* CSV **(Coming Soon)**
 
 ### Setup
 
