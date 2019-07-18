@@ -142,13 +142,6 @@ The table keys below are reserved for internal use, if using their associated cl
 
 ### Response Format
 
-The default format for API Responses.  The default is JSON but it can be set to another type such as XML or text.
+The default format for API Responses, the default is JSON, see [supported formats](https://github.com/ianfoose/php-rest-api/wiki/Response-Formats#supported) for a list of compatible formats.
 
 `"format": "json"`
-
-Accepted Formats
-
-* JSON
-* XML
-* Text
-* CSV **(Coming Soon)**
