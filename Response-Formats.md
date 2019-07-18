@@ -1,6 +1,12 @@
-# Supported Output Formats  
+The only supported formats at the moment are JSON, XML and text, you can set a default format in your [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config#response-format)
 
-The only supported formats at the moment are JSON and XML, you can set a default format in your [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config)
+### Supported
+
+* JSON
+* XML
+* Text
+
+### Setup
 
 To specify an output type, include it in your header by setting the content  
 type.  
