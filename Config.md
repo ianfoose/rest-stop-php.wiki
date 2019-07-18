@@ -134,11 +134,11 @@ echo USER_LOG; // outputs user_log
 
 The table keys below are reserved for internal use, if using their associated classes you must not change the keys or else an Exception will be thrown. 
 
-* email_subscriptions - EmailServices
-* tokens - TokenServices
-* push_uuid - NotificationServices
-* errors - ErrorLogger
-* traffic - IPServices
+* email_subscriptions - [EmailServices](https://github.com/ianfoose/php-rest-api/wiki/Email-Services)
+* tokens - [TokenServices](https://github.com/ianfoose/php-rest-api/wiki/Tokens)
+* push_uuid - [NotificationServices](https://github.com/ianfoose/php-rest-api/wiki/Notifications)
+* errors - [ErrorLogger](https://github.com/ianfoose/php-rest-api/wiki/Error-Logging)
+* traffic - [IPServices](https://github.com/ianfoose/php-rest-api/wiki/IP-Services)
 
 ### Response Format
 
