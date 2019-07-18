@@ -1,5 +1,3 @@
-# ErrorLogger
-
 ## Setup
 
 ### API Setup
@@ -11,11 +9,6 @@ NOTE: Error logging is disabled by default in "development" but it can be overri
 
 The class ```DatabaseHelper``` automatically uses this class to log  
 errors if the correct configs are setup.
-
-### Database Setup
-
-To build your database for error logging, first create a database or use an existing one.  
-Then run the provided script, ```error_log.sql```, to create the table for error logging.
 
 ## Use
 
