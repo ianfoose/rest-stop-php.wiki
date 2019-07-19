@@ -1,5 +1,3 @@
-# API Helper
-
 The APIHelper Class does most of the heavy lifting for the API, it gives an interface to included utilities and the database.
 
 ### Included Classes:
@@ -44,7 +42,7 @@ For more info see [Config File](https://github.com/ianfoose/php-rest-api/wiki/Co
 
 The only publicly accessible variables are:
 
-* `$dataHelper` the pre configured `DatabaseHelper` Class, accesible at ```self::$dataHelper```
+* `$dataHelper` the pre configured [DatabaseHelper](https://github.com/ianfoose/php-rest-api/wiki/Database-Helper) Class, accesible at ```self::$dataHelper```
 * `$configs` your API [configs](https://github.com/ianfoose/php-rest-api/wiki/Config)
 * `$tables` your database table names, specified by you, **NOTE:** if you do not specify any table names the required names will be automatically inserted for you.
 
@@ -54,9 +52,7 @@ Contains formatting utilities for different data types.
 
 ### Data Integrity
 
-You can check if necessary data exists with this helper function.  The ```checkIfDataExists``` function takes a key/value array of non-optional data to check for, it checks if the data has a value, if not an exception is thrown with a message stating what is missing.
-
-**NOTE:** In a production environment to avoid errors it's important to put `@` in front of a variable that might be null to avoid return an error while checking for its existence.  
+You can check if necessary data exists with this helper function.  The ```checkIfDataExists``` function takes a key/value array of non-optional data to check for, it checks if the data has a value, if not an exception is thrown with a message stating what is missing. 
  
 ```php
 try {
