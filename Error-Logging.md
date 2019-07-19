@@ -1,11 +1,9 @@
 ## Setup
 
-### API Setup
+To automatically use error logging, be sure to set database connection information  
+in your [config file](https://github.com/ianfoose/php-rest-api/wiki/Config#database) and set [error logging]() to "true".
 
-To automatically use error logging, be sure to set the connection information  
-in ```config.json``` and set error logging to "true".
-
-NOTE: Error logging is disabled by default in "development" but it can be overridden by setting your environment to log errors in development, more on that in the [Config File](https://github.com/ianfoose/php-rest-api/wiki/Config).
+NOTE: Error logging is disabled by default in "development" but it can be overridden by setting your environment to log errors in development, more on that in the [config file](https://github.com/ianfoose/php-rest-api/wiki/Config).
 
 The class ```DatabaseHelper``` automatically uses this class to log  
 errors if the correct configs are setup.
