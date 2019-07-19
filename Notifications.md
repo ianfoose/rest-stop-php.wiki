@@ -53,11 +53,11 @@ $windows = array(
 $notificationServices = new NotificationServices($email, $android, $ios, $windows);
 ```
 
-## Send a Notification
+### Send a Notification
 
 The first parameter is the data array that will be sent, the second is the token for the push notification service.  The third and final is the platform.
 
-### Valid Platform Names:
+## Valid Platform Names:
 
 - apple
 - google
@@ -119,7 +119,7 @@ try {
 
 ## Email
 
-## Send Email
+### Send Email
 
 The first parameter is the receivers email address, the second is the sender email address.  
 The third parameter is the name of the sender.  The fourth parameter is the subject and the fifth is  
@@ -134,9 +134,9 @@ try {
 }
 ```
 
-### Push Notification Token Management
+## Push Notification Token Management
 
-## Save a Token
+### Save a Token
 
 The first parameter is a unique user id and the second is the token from the push notification service.  
 The third and final parameter is the platform name.  
@@ -163,7 +163,7 @@ try {
 }
 ```
 
-## Get Tokens for a User
+### Get Tokens for a User
 
 The only parameter is a user id.  The token object contains the token and the platform that it belongs to.  
 
