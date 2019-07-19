@@ -2,9 +2,11 @@ EmailServices manages email subscriptions and an email template system to save e
 
 All methods must be called from an ```EmailServices``` Object.
 
-## Templates
-
 ## Exposed API Routes
+
+** Coming Soon **
+
+## Templates
 
 ### Create a Template
 
