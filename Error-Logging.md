@@ -20,7 +20,7 @@ To use manually you must create an instance of the class.
 $ErrorLogger = new ErrorLogger();
 ```
 
-### API Expose
+### API Endpoints
 
 To use this class unmodified in your API you can simply create a new instance in your `api.php` file and pass `true` in the constructor and it will now be available to your API.
 
@@ -32,13 +32,15 @@ try {
 }
 ```
 
-### Exposed Routes:
+### Endpoints:
 
 * ```GET /errors``` **Parameters:** sinceID, maxID, limit, deleted
 * ```GET /error/:id``` **Paramters:** Id
 * ```GET /errors/count/number``` **Parameters:** deleted
 * ```GET /errors/search/:query``` **Paramters:** offset
 * ```DELETE /error/:id``` 
+
+## Functions
 
 ### Log an error
 This method logs an error
