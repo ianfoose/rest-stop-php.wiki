@@ -1,6 +1,6 @@
 Welcome to the php-rest-api wiki!
 
-Use this wiki for assistance in setup and install of the framework.
+Use this wiki for assistance in setup and install of the framework.  If you just want to get started, start [here](https://github.com/ianfoose/php-rest-api/wiki/Setup)
 
 ## About
 
