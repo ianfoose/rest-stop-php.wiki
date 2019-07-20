@@ -53,4 +53,14 @@ RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 For Nginx you will need to use the the location directive in the `api.conf` file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately.  Add the location directive under your `http` and `server` directive.  
 
 
+## Upgrade
 
+Hopefully you will get the chance to update your API and be even more successful than before!  Our framework makes upgrades as painless as possible, but there are a few key areas that need special attention.  Typically when updating dependencies such as this, you would create a new version and copy your [`api.php`](https://github.com/ianfoose/php-rest-api/wiki/API-File) and your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) file over, but sometimes you need to update the current version due to security or bug fixes, follow below for steps on how to do that.
+
+The main components under the `api_utilities` directory can overwrite your previous API versions utilities.
+
+It's important to run any `update.sql` scripts in the `api/<version>sql` directory to ensure that your schema is compatible with your API, more on that [here](https://github.com/ianfoose/php-rest-api/wiki/Database#updating)
+
+It's also important to edit older API versions if you made a major schema change and need backwards compatibility.
+
+Finally, add any new keys to your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) that you might need and remove any that have been deprecated. 
