@@ -1,4 +1,4 @@
-The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform database operations. If you are using the `APIHelper` Class the default DatabaseHelper is pre-configured and is accessible as a private class member, use ```self::$dataHelper``` to access it.
+The DatabaseHelper class is used to access a mysql database, and uses the PDO class to connect and perform database operations. If you are using the `APIHelper` Class the default DatabaseHelper is pre-configured and is accessible as a private class member, use ```self::$db``` to access it.
 
 ## Setup
 
