@@ -42,7 +42,7 @@ For more info see [Config File](https://github.com/ianfoose/php-rest-api/wiki/Co
 
 The only publicly accessible variables are:
 
-* `$dataHelper` the pre configured [DatabaseHelper](https://github.com/ianfoose/php-rest-api/wiki/Database-Helper) Class, accesible at ```self::$dataHelper```
+* `$db` the pre configured [DatabaseHelper](https://github.com/ianfoose/php-rest-api/wiki/Database-Helper) Class, accessible at ```self::$db```
 * `$configs` your API [configs](https://github.com/ianfoose/php-rest-api/wiki/Config)
 * `$tables` your database table names, specified by you, **NOTE:** if you do not specify any table names the required names will be automatically inserted for you.
 
@@ -67,13 +67,13 @@ try {
 Used for formating a date. 
 
 ```php
-$stringDate = formatDate($date);
+$stringDate = $apiHelper->formatDate($date);
 ```
 
 A format can be passed as the second parameter for manual formating of the date.  
 
 ```php
-$stringDate = formatDate($date, 'Y-m-d');
+$stringDate = $apiHelper->formatDate($date, 'Y-m-d');
 ```
 
 ### File Size
@@ -81,7 +81,7 @@ $stringDate = formatDate($date, 'Y-m-d');
 The last parameter, 'suffix' is used for putting a readable suffix on, such as 'mb' or 'GB'.  
 
 ```php
-$size = formatSize($bytes, true);
+$size = $apiHelper->formatSize($bytes, true);
 ```
 
 ### Bools
@@ -89,29 +89,29 @@ $size = formatSize($bytes, true);
 A string representing a bool from an int.
 
 ```php
-$bool = getStringBoolFromInt(1);
+$bool = $apiHelper->getStringBoolFromInt(1);
 ```
 
 A string value from a boolean.  
 
 ```php
-$bool = getStringBoolFromBool(true);
+$bool = $apiHelper->getStringBoolFromBool(true);
 ```
 
 A boolean value from an int.  
 
 ```php
-$bool = getBoolFromInt(1); 
+$bool = $apiHelper->getBoolFromInt(1); 
 ```
 
 A bool from a string.  
 
 ```php
-$bool = getBoolFromString('true');
+$bool = $apiHelper->getBoolFromString('true');
 ```
 
 An int value for a bool.  
 
 ```php
-$bool = getIntFromBool(true);
+$bool = $apiHelper->getIntFromBool(true);
 ```
