@@ -110,7 +110,14 @@ When "production" is set error logging is enabled and errors are not sent to the
 
 ### HTTP Status Codes
 
+You can provide custom messages for HTTP Status codes, for example a 404 by default sends the message, `not found`.  If you would would like to customize this you may do so by setting it in the `status_responses` key.  Any codes not specified will default to the default messages.
 
+```json
+"status_responses": [
+    "404": "This item is not found",
+    "500": "This server is broken"
+]
+```
 
 ### Tables
 
