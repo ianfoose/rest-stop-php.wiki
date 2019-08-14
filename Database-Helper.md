@@ -127,23 +127,43 @@ try {
 
 ### Pagination
 
-When fetching data from a table filtering is sometimes not enough, pagination is used to limit your result set to reduce bandwidth and data size.
+When fetching data from a table filtering is sometimes not enough, pagination is used to limit your result set to reduce bandwidth and data size as well as to select a set range of data.  This is used in pagination and when you need to get records that may not be in order.
 
-If you do not to filter by and explicit ID then use the mysql ```offset``` function.
+If you do not to filter by and explicit ID and or a range of data then use the mysql ```offset``` function for pagination functionality.
 
 https://dev.mysql.com/doc/refman/8.0/en/select.html
 
 * $tableName - The name of the table that will be paginated (Required)
 * $id - The name of the column that will be tracked for pagination (Required)
-* $sinceID - The min id value to get 
-* $maxID - The max id value to get
-* $deleted - Deleted option, can b custom according to application needs
-* $limit - Fetch limit, default is 35 max limit is 1000
-* $order - MySQL order option, desc, asc, etc...
+* $sinceID - The min id value to get, this variable is **optional**
+* $maxID - The max id value to get, this variable is **optional**
+* $deleted - Deleted option, can b custom according to application needs, this variable is **optional**
+* $limit - Fetch limit, default is 40 max limit is 1000, this variable is **optional**
+* $order - MySQL order option, desc, asc, etc... this variable is **optional**
 
 ```php
 $dataHelper->getOffset($tableName, 'id', $sinceID, $maxID, $deleted, $limit, $order);
 ```
+
+This function will return an array with the built query and the parameters for the PDO query.
+
+- ```$pagination['query']``` will return the query string, legacy access is ```$pagination[0]```
+- ```$pagination['params']``` will give you the parameters to substitute in the query.  legacy access is ```$pagination[1]```
+
+Example:
+
+```php
+$pagination = $dataHelper->getOffset('users', 'id', 56, 0, '', 40, 'DESC');
+
+$myQuery = "SELECT * FROM users WHERE ".$pagination['query'];
+
+// it's best to do this in a try/catch block
+$results = $dataHelper->query($myQuery, $pagination['params']));
+
+// Do something with results...
+```
+
+If you leave all optional variables blank the returned data set will be the 40 most recent rows in the table.
 
 ### Partial Response
 
