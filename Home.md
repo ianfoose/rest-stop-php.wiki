@@ -1,6 +1,6 @@
 Welcome to Rest Stop, a PHP Rest API Framework!
 
-Use this wiki for assistance in setup and install of the framework.  If you just want to get started, start [here](https://github.com/ianfoose/php-rest-api/wiki/Setup)
+Use this wiki for assistance in setup and install of the framework.  If you just want to get started, check out the  [Setup Guide](https://github.com/ianfoose/php-rest-api/wiki/Setup)
 
 ## About
 
