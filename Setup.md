@@ -72,12 +72,14 @@ For a complete Nginx setup guide, visit the [Nginx website](https://www.nginx.co
 
 ## Upgrade
 
-Hopefully you will get the chance to update your API and be even more successful than before!  Our framework makes upgrades as painless as possible, but there are a few key areas that need special attention.  Typically when updating dependencies such as this, you would create a new version and copy your [`api.php`](https://github.com/ianfoose/php-rest-api/wiki/API-File) and your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) file over, but sometimes you need to update the current version due to security or bug fixes, follow below for steps on how to do that.
+Hopefully you will get the chance to update your API and be even more successful than before!  Our framework makes upgrades as painless as possible, but there are a few key areas that need special attention.  Typically when updating dependencies such as this, you would create a new version and copy your [`api.php`](https://github.com/ianfoose/php-rest-api/wiki/API-File) and your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) file over, but sometimes you need to update the current version due to security or bug fixes, follow the steps below for how to do that.
 
 The main components under the `api_utilities` directory can overwrite your previous API versions utilities.
 
 It's important to run any `update.sql` scripts in the `api/<version>sql` directory to ensure that your schema is compatible with your API, more on that [here](https://github.com/ianfoose/php-rest-api/wiki/Database#updating)
 
 It's also important to edit older API versions if you made a major schema change and need backwards compatibility.
+
+If you have any dependencies it's important that they are not stored in the `api_utilities` directory as they will be deleted when you copy in the updated repo.  It's recommended to put them in a directory call `lib` in your api version directory, for example `api/v1/lib`.
 
 Finally, add any new keys to your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) that you might need and remove any that have been deprecated. 
