@@ -24,9 +24,13 @@ You can typically set the "environment" key to "development" in your config file
 
 To ensure that API routing works properly you need URL Rewriting enabled, Nginx, Apache and IIS all need different configurations for this to work.  For IIS and Apache the .htaccess or web.config file will need to place in the web root of the API directory location.
 
+
+
 ### IIS
 
 If using an **IIS** (Internet Information Services - Microsoft) then you will need to use the `web.config` file to configure your rewrite rules as IIS does not use htaccess.
+
+For a complete IIS setup guide, visit the [IIS website](https://support.microsoft.com/en-us/help/323972/how-to-set-up-your-first-iis-web-site)
 
 ### Apache
 
@@ -48,6 +52,8 @@ RewriteRule ^([^/]+)/([^/]+) $1/api.php [QSA,L]
 RewriteRule ^([^/]+)/ $1/api.php [QSA,L]
 ```
 
+For a complete Apache setup guide, visit the [Apache website](http://httpd.apache.org/docs/)
+
 ### Nginx
 
 For Nginx you will need to use the the location directive in the [`api.conf`](https://github.com/ianfoose/rest-stop-php/blob/master/api.conf) file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately in the loccation.  Add the location directive under your `http` and `server` directive.  
@@ -62,6 +68,7 @@ location /name-of-api {
 }
 ```
 
+For a complete Nginx setup guide, visit the [Nginx website](https://www.nginx.com/resources/wiki/start/topics/tutorials/install/)
 
 ## Upgrade
 
