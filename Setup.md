@@ -84,6 +84,6 @@ It's important to run any `update.sql` scripts in the `api/<version>sql` directo
 
 It's also important to edit older API versions if you made a major schema change and need backwards compatibility.
 
-If you have any dependencies it's important that they are not stored in the `api_utilities` directory as they will be deleted when you copy in the updated repo.  It's recommended to put them in a directory call `lib` in your api version directory, for example `api/v1/lib`.
+If you have any dependencies, see the [dependencies section](https://github.com/ianfoose/rest-stop-php/wiki/Setup/_edit#dependencies) for info on how to set them up.
 
 Finally, add any new keys to your [`config.json`](https://github.com/ianfoose/php-rest-api/wiki/Config) that you might need and remove any that have been deprecated. 
