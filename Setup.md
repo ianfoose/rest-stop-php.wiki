@@ -12,19 +12,23 @@ in that database to build the required data tables for he framework.
 2. Configure `config.json` and set your environment variables and database credentials and other keys.
 3. Test the default endpoint `GET /`, you should get the name of your API back.
 
-For Production:
+### Dependencies:
+
+If you have any dependencies it's important that they are not stored in the `api_utilities` directory as they will be deleted when you copy in the updated repo.  It's recommended to put them in a directory call `lib` in your api version directory, for example `api/v1/lib`.
+
+## Environment Setup
+
+### Production:
 
 When deploying to production it is important to make sure that htaccess works and that you can access your API endpoints, it's also important to set the "environment" key in your config file to "production" to enable logging and disable error output to the client;
 
-For Development:
+### For Development:
 
 You can typically set the "environment" key to "development" in your config file while developing.
 
-### URL Rewriting
+## URL Rewriting
 
 To ensure that API routing works properly you need URL Rewriting enabled, Nginx, Apache and IIS all need different configurations for this to work.  For IIS and Apache the .htaccess or web.config file will need to place in the web root of the API directory location.
-
-
 
 ### IIS
 
