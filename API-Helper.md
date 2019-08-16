@@ -62,6 +62,29 @@ try {
 }
 ```
 
+## Database Auditing
+
+When storing and updating data it's important to keep track of changes and status updates.  While it's up to you build a database schema that best supports this we have built a few functions to make this easier.  Typically when storing changes you will have a separate table that mirrors the table to track changes on.  This part is simple however there may be many different reasons, or events, that trigger data to be written to the edit table.  For that we have created an `audit` table that stores `logs` of changes and the affected objects along with other info such as what triggered the change and the date and time stamp. 
+
+### Save an Audit Log
+
+The default value for `$event` is `changed`;
+
+```php
+$apiHelper->saveAuditLog($objectID, $objectType, $editingID, $event);
+```
+### Get Audit Logs
+
+```php
+getAuditLog($id, $mapping=null)
+```
+
+### Get Audit Logs
+
+```php
+$auditLogs = getAuditLogs($sinceID=0, $maxID=0, $limit=35, $mapping=null);
+```
+
 ### Dates
 
 Used for formating a date. 
