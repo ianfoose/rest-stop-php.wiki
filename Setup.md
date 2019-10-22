@@ -60,15 +60,15 @@ For a complete Apache setup guide, visit the [Apache website](http://httpd.apach
 
 ### Nginx
 
-For Nginx you will need to use the the location directive in the [`api.conf`](https://github.com/ianfoose/rest-stop-php/blob/master/api.conf) file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately in the loccation.  Add the location directive under your `http` and `server` directive.  
+For Nginx you will need to use the the location directive in the [`api.conf`](https://github.com/ianfoose/rest-stop-php/blob/master/api.conf) file in your Nginx configuration file for the API to route correctly.  If your API is at a different root than `api`, you will need to set that appropriately in the location.  Add the location directive under your `http` and `server` directive.
+
+**NOTE:** You will need a location directive for each version of your API in order for routing to work correctly.
 
 Example:
 
-Change the location,
-
 ```
-location /name-of-api {
-   # rewriterules here...
+location /<api-dir-location>/<api-version-dir> {
+    try_files $uri /<api-dir-location>/<api-version-dir>/api.php;
 }
 ```
 
