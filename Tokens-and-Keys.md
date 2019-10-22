@@ -1,5 +1,16 @@
-Located under 'api_utilities' the 'TokenServices' class provides a means for generation, retrevial and validation of tokens/refresh tokens.
+Located under 'api_utilities' the 'TokenServices' class provides a means for generation, retrieval and validation of tokens and API keys.
 
+This class provides a mechanism for API Keys and Tokens, the differences and use cases are described below.
+
+### API Tokens
+
+An API Token is typically unique for each user and sometimes may be associated with a refresh token, this acts as an Authentication mechanism.  An API Token should be treated as private since it's used to restrict access to API resources, it should be sent in the request headers for maximum security.
+
+### API Keys
+
+An API Key is used for "entry" purposes only and should not grant access to any API resources.  This key should be long lived and may have an expiration date attached.  API Keys can be easily revoked however this may render a client application useless, these keys should also be sent in the request header however they may be sent in the URL or the body.  API Keys are considered public and not as secure as an API Token.
+
+An example of API Key usage is to grant a mobile application API access, without the key the API would return a ```403``` response for all requests.  With an API key the API would be accessible to the mobile application
 ### Setup
 
 Before use set a custom 'prefix' and 'secret' value for the tokens in ```Constants.php```.
