@@ -50,6 +50,46 @@ The only publicly accessible variables are:
 
 Contains formatting utilities for different data types.  
 
+### Pagination Methods
+
+### Query String Values
+
+To avoid PHP warning and or errors it's important to check for and validate a parameter's and its value.
+
+**Parameters**
+
+* Parent Array - $_GET, $_POST etc...
+* Key - The key for the data in the parent array.
+* Default  - A default value if the key is empty or not found in the parent array. **Optional**
+
+```php
+$apiHelper->getQueryValue($_GET, 'name', 'John Smith');
+```	
+	
+### Offset
+
+The offset is used for paging database rows, the default is 0.
+
+```php
+$apiHelper->getQueryOffset();
+```	
+	
+### Limit
+
+The limit parameter is used for limiting the number of database rows returned, the default is 40 unless specified in your [config.json](https://github.com/ianfoose/rest-stop-php/wiki/Config#database)
+
+```php
+$apiHelper->getQueryLimit()
+```	
+	
+### Direction
+
+A direction to retrieve database rows, either **ASC** or **DESC**, the default is **ASC** unless specified in your [config.json](https://github.com/ianfoose/rest-stop-php/wiki/Config#database)
+
+```php
+$apiHelper->getQueryDirection()
+```		
+
 ### Data Integrity
 
 You can check if necessary data exists with this helper function.  The ```checkIfDataExists``` function takes a key/value array of non-optional data to check for, it checks if the data has a value, if not an exception is thrown with a message stating what is missing. 
