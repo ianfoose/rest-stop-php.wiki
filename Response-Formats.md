@@ -5,7 +5,11 @@ The only supported formats at the moment are JSON, XML and text, you can set a d
 * JSON
 * XML
 * Text
-* CSV **(Coming Soon)**
+* CSV 
+
+### CSV Limitations
+
+When using the **CSV** response format it's important to note that multi-dimensional arrays/objects will not export as expected due to flat nature of a **CSV** file.  
 
 ### Setup
 
