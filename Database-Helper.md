@@ -142,7 +142,7 @@ https://dev.mysql.com/doc/refman/8.0/en/select.html
 * $order - MySQL order option, desc, asc, etc... this variable is **optional**
 
 ```php
-$dataHelper->getOffset($tableName, 'id', $sinceID, $maxID, $deleted, $limit, $order);
+$dataHelper->getOffsetRange($tableName, 'id', $sinceID, $maxID, $deleted, $limit, $order);
 ```
 
 This function will return an array with the built query and the parameters for the PDO query.
@@ -164,6 +164,45 @@ $results = $dataHelper->query($myQuery, $pagination['params']));
 ```
 
 If you leave all optional variables blank the returned data set will be the 40 most recent rows in the table.
+
+## Query Filtering
+
+2 methods are needed for query filtering, one to build the query string and another for the parameter substitutions.
+
+### Query Filter String
+
+Supported conditions are **AND** and **OR**, these are globally applied to the query.
+
+The ```$filters``` parameter are in the form of a key value array with the keys being valid table columns.
+
+```php
+$db->buildFilterQueryString($filters, $condition)
+```
+ 
+### Query Filter Parameters
+
+Once again the filters are in the form of a key value array with the keys being valid table columns.
+
+```php
+$db->buildFilterQueryParameters($filters);
+```
+
+### Query Filter Example
+
+```php
+$filters = array('id'=>1,'another_col_name'=>'some value');
+
+$queryString = "SELECT * FROM table_name WHERE";
+$params = array(); // query params
+
+$queryStringFilter .= $db->buildFilterQueryString($filters, 'AND'); // the last parameter 'AND' is optional as AND is the default.
+
+$filterParams = $db->buildFilterQueryParameters($filters); 
+$params = array_merge($params, $filterParams); // a merge is only required if the original params array has values.
+
+// do query operation here
+
+```
 
 ### Partial Response
 
