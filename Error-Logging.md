@@ -32,11 +32,11 @@ try {
 
 ### Endpoints:
 
-* ```GET /errors``` **Parameters:** sinceID, maxID, limit, deleted
+* ```GET /errors``` **Parameters:** offset, limit, deleted
 * ```GET /error/:id``` **Paramters:** Id
 * ```GET /errors/count/number``` **Parameters:** deleted
 * ```GET /errors/search/:query``` **Paramters:** offset
-* ```DELETE /error/:id``` 
+* ```DELETE /error/:id``` **Paramters:** Id
 
 ## Functions
 
