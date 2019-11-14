@@ -8,6 +8,30 @@ configuration array for each.
 
 All configurations are optional but are required to send notifications.
 
+### API Endpoints
+
+To use this class unmodified in your API you can simply create a new instance in your `api.php` file and pass `true` in the constructor and it will now be available to your API.
+
+```php
+try {
+    new NotificationServices(true);
+} catch ($e) {
+    // handle error
+}
+```
+
+### Endpoints:
+* ```POST /notification/send```		
+* ```GET /push/tokens/user/:id```			
+* ```DELETE /push/token/:token```			
+* ```PUT /push/token```
+* ```GET /notifications/:userID```		   
+* ```GET /notifications```		   
+* ```GET /notification/:id```		 
+* ```DELETE /notification/:id```
+* ```GET /notification```
+* ```POST /notification/:id/read```
+
 ### Email Configuration
 
 ```php
