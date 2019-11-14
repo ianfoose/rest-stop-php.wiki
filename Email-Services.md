@@ -1,6 +1,7 @@
 EmailServices manages email subscriptions and an email template system to save email templates and fill the with data.
 
 All methods must be called from an ```EmailServices``` Object.
+
 ### API Endpoints
 
 To use this class unmodified in your API you can simply create a new instance in your `api.php` file and pass `true` in the constructor and it will now be available to your API.
