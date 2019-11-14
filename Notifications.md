@@ -158,6 +158,78 @@ try {
 }
 ```
 
+## Local Notifications
+
+Local notifications are useful for logging or when a push notification system is not needed.
+
+### Send a Local Notification
+
+**Parameters**
+
+* **$userID** The id of the notification's user
+* **$objectID** The object of the notification object, default is 0.
+* **$type** Type of notification object, default is 'Row'.
+* **$event** Notification event, default is 'event'.
+* **payload** Notification payload, default is 'null'.
+
+```php
+$notificationServices->sendLocalNotification(343, 123456, 'Row', 'Object updated', array('some data'));
+```
+
+### Update a Local Notification
+
+Used to update read status on a notification.
+
+**Parameters**
+
+* **notificationID** 
+* **readStatus** 1 for read and 0 for unread.
+
+```php
+$notificationServices->updateLocalNotification(132321, 1)
+```
+
+### Delete a Notification
+
+The only parameter is a valid Notification ID.
+
+```php
+$notificationServices->deleteNotification(343)
+```  
+
+### Get Notifications
+    
+**Parameters**
+
+* **filters** Array of query filters, valid filters are ```user_id,object_id,type,event,read```, **Optional**.
+* **direction** Query direction, default is ASC, acceptable are 'ASC' and 'DESC'.
+* **offset** Pagination offset, default is 0.
+* **limit** Pagination limit, default is 40.
+
+```php
+$notificationServices->getNotifications(null, 'ASC', 0, 40);
+```    
+
+### Get Notification
+
+```php
+$notificationServices->getNotification(123456); 
+```
+
+### Get Notifications for User
+
+Gets notifications for a single user.
+
+**Parameters**
+
+* **filters** Array of query filters, valid filters are ```object_id,type,event,read```, **Optional**.
+* **offset** Pagination offset, default is 0.
+* **limit** Pagination limit, default is 40.
+
+```php
+getUserNotifications(343, null,0, 40) ;
+```    
+
 ## Push Notification Token Management
 
 ### Save a Token
