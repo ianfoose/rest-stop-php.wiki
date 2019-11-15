@@ -133,6 +133,16 @@ If you do not to filter by and explicit ID and or a range of data then use the m
 
 https://dev.mysql.com/doc/refman/8.0/en/select.html
 
+A good [example](https://www.tutorialspoint.com/pagination-using-mysql-limit-offset) of database pagination.
+
+### Manual Pagination
+
+**USE AT OWN RISK**
+
+While not officially deprecated this method may go away in the future, you should make use of ```offset``` and ```limit``` in your queries for better pagination however custom filtering may be required.
+
+**Parameters**
+
 * $tableName - The name of the table that will be paginated (Required)
 * $id - The name of the column that will be tracked for pagination (Required)
 * $sinceID - The min id value to get, this variable is **optional**
