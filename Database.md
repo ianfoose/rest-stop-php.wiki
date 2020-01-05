@@ -4,6 +4,8 @@ While the API framework does nit fully manage your database server, it does make
 
 **Warning:** The script(s) have been tested before being committed but it's your responsibility to ensure that anything you add is tested and works before committing changes to your API.
 
+It's recommend to use the [Manage DB Script](https://github.com/ianfoose/rest-stop-php/wiki/Manage-Database-Script) to install and update your database however you may manually run the scripts as described below.
+
 ## Creating
 
 After starting your API project you will need to create the database to contain the data, do this by running the script `database.sql` in the database manager of your choice.  This file contains the base tables specified by the framework and you should add a section with your database schema here to make it easier to deploy.
