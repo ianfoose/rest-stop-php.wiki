@@ -1,6 +1,6 @@
 # API Configuration
 
-The config.json file lives at the root of your API directory, this contains all your settings such as timezone, database connection, and tables names.
+The [config.json](https://github.com/ianfoose/rest-stop-php/blob/master/v1/config.json) file lives at the root of your API directory, this contains all your settings such as timezone, database connection, and tables names.
 
 A typical config.json
 
