@@ -41,17 +41,13 @@ A typical config.json
 		"prefix": "api-token",
 		"secret": "api123456"
 	},
-	"tables": {
-		"email_subscriptions": "email_subscriptions",
-		"tokens": "tokens",
-		"errors": "errors",
-		"uuid": "push_tokens",
-		"push_uuid": "push_tokens",
-		"traffic": "traffic_logs"
-	},
         "table-compatibility": {
             "table_name_key": "table_name"
         },
+        "rate_limiting": {
+		"interval": 3,
+		"max_requests": 100
+	},
 	"format": "json"
 }
 ```
@@ -146,6 +142,13 @@ The table keys below are reserved for internal use, if using their associated cl
 * push_uuid - [NotificationServices](https://github.com/ianfoose/php-rest-api/wiki/Notifications)
 * errors - [ErrorLogger](https://github.com/ianfoose/php-rest-api/wiki/Error-Logging)
 * traffic - [IPServices](https://github.com/ianfoose/php-rest-api/wiki/IP-Services)
+
+### Rate Limiting
+
+Rate Limiting configs are used to configure API level rate limiting.  
+
+* interval - The amount of time that a client can make the max amount of requests as defined in the ```max_requests``` option.
+* max_requests - The maximum amount of requests a client can make within the defined ```interval``` option.
 
 ### Response Format
 
