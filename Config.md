@@ -45,6 +45,7 @@ A typical config.json
             "table_name_key": "table_name"
         },
         "rate_limiting": {
+                "auto_enforce": true,
 		"interval": 3,
 		"max_requests": 100
 	},
@@ -147,6 +148,7 @@ The table keys below are reserved for internal use, if using their associated cl
 
 Rate Limiting configs are used to configure API level rate limiting.  
 
+* auto_enforce - If set to true, this will automatically rate limit requests using the default rate limiter handler without modifying your API route handlers.
 * interval - The amount of time that a client can make the max amount of requests as defined in the ```max_requests``` option.
 * max_requests - The maximum amount of requests a client can make within the defined ```interval``` option.
 
