@@ -1,5 +1,13 @@
 The core functionality of the Rest Stop framework is broken out into modules.  This decreases the number of files that need to be manually altered/merged when updating the framework in an existing project.
 
+## Modules
+
+* [ErrorLogger](https://github.com/ianfoose/rest-stop-php/wiki/Error-Logging) **Deprecated**
+* [TokenServices](https://github.com/ianfoose/rest-stop-php/wiki/Tokens-and-Keys)
+* [NotificationServices](https://github.com/ianfoose/rest-stop-php/wiki/Notifications)
+* [IPServices](https://github.com/ianfoose/rest-stop-php/wiki/IP-Services)
+* [EmailServices](https://github.com/ianfoose/rest-stop-php/wiki/Email-Services)
+
 ## Module Structure
 
 The directory name for the module must be the Module name.
