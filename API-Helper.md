@@ -1,21 +1,12 @@
 The APIHelper Class does most of the heavy lifting for the API, it gives an interface to included utilities and the database.
 
-### Included Classes:
-
-These classes are included but not used unless manually loaded, the only exception is the DataHelper Class, it's loaded and configured but not used until called.
-
-* DatabaseHelper
-* ErrorLogger
-* EmailServices
-* IPServices
-* NotificationServices
-* TokenServices 
+**NOTE:** The DataHelper Class, is loaded and configured but not used until called.
 
 ## Use
 
 In most cases your custom class will want to inherit from this class, however if you want to manually construct this class for use you can, there is an optional argument for your API configuration file, if it' in the default location then you do not need to pass in an absolute path.
 
-Inherit
+### Inherit
 
 with inheritance you can call all class methods by using `$this` as the prefix.
 
@@ -102,27 +93,40 @@ try {
 }
 ```
 
-## Database Auditing
+## Database Activity
 
-When storing and updating data it's important to keep track of changes and status updates.  While it's up to you build a database schema that best supports this we have built a few functions to make this easier.  Typically when storing changes you will have a separate table that mirrors the table to track changes on.  This part is simple however there may be many different reasons, or events, that trigger data to be written to the edit table.  For that we have created an `audit` table that stores `logs` of changes and the affected objects along with other info such as what triggered the change and the date and time stamp. 
+When storing and updating data it's important to keep track of changes and status updates.  While it's up to you build a database schema that best supports this we have built a few functions to make this easier.  Typically when storing changes you will have a separate table that mirrors the table to track changes on.  This part is simple however there may be many different reasons, or events, that trigger data to be written to the edit table.  For that we have created an `activity` table that stores `logs` of changes and the affected objects along with other info such as what triggered the change and the date and time stamp. 
 
-### Save an Audit Log
+### Save a Activity
+**Parameters:**
 
-The default value for `$event` is `changed`;
+* $objectID - The object being editing.
+* $rowID - The new row, activity, associated with the ObjectID row (Optional).
+* $objectType - The type of object being edited.
+* $editingID - The row editing the object,
+* $event - The name of the activity, default 'changed'.
 
 ```php
-$apiHelper->saveAuditLog($objectID, $objectType, $editingID, $event);
+$apiHelper->saveActivity($objectID, $objectType, $editingID, $event);
 ```
-### Get Audit Logs
+
+### Get Single Activity Log
 
 ```php
-getAuditLog($id, $mapping=null)
+$activity = $apiHelper->getActivityLog($activityID);
 ```
 
-### Get Audit Logs
+
+### Get Activity Count
 
 ```php
-$auditLogs = getAuditLogs($sinceID=0, $maxID=0, $limit=35, $mapping=null);
+$activityCount = $apiHelper->getActivityCount($filters);
+```
+
+### Get Activity Logs
+
+```php
+$activity = getActivity($filters, $direction, $offset, $limit);
 ```
 
 ### Dates
