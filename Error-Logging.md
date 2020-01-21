@@ -1,3 +1,5 @@
+**Deprecated**  It's encouraged to use PHP's builtin ```error_log``` method to record errors, this is the more efficient method an is now used throughout the Rest-Stop framework.  This [module](https://github.com/ianfoose/rest-stop-php/wiki/Modules) will soon be removed from the framework and although it can be manually added and used, we strongly encourage you to defer to the PHP built-in method.
+
 ## Setup
 
 To automatically use error logging, be sure to set database connection information  
