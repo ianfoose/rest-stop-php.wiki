@@ -12,6 +12,10 @@ in that database to build the required data tables for he framework.
 2. Configure `config.json` and set your environment variables and database credentials and other keys.
 3. Test the default endpoint `GET /`, you should get the name of your API back.
 
+### Modules
+
+Refer to the [Modules](https://github.com/ianfoose/rest-stop-php/wiki/Modules) page for more information.
+
 ### Dependencies:
 
 If you have any dependencies it's important that they are not stored in the `api_utilities` directory as they will be deleted when you copy in the updated repo.  It's recommended to put them in a directory call `lib` in your api version directory, for example `api/v1/lib`.
