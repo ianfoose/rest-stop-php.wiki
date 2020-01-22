@@ -38,7 +38,7 @@ Router::get('/test', function($req, $res) {
 
 Rate Limiting access to your API is just as important as securing it, while Rest-Stop offers session based rate limiting out of the box and is easily configured.  By setting the 5th parameter to "true" in your route handler you are directing the rate limiter to use the "default" handler, you can of course substitute "true" for a named handler as well.
 
-Before configuring your endpoints for rate limiting, you will need to create a [Rate Limit Handler](), this will define the rules for the specified routes, you may use the built-in IP, PHP session based rate limiting or provide your own.
+Before configuring your endpoints for rate limiting, you will need to create a [Rate Limit Handler](https://github.com/ianfoose/rest-stop-php/wiki/API-File#rate-limit-handler), this will define the rules for the specified routes, you may use the built-in IP, PHP session based rate limiting or provide your own.
 
 ```php
 Router::get('/test', function($req, $res) {
