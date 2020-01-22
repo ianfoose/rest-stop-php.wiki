@@ -28,7 +28,7 @@ $this->addAuthHandler('default', function($req, $res) {
     return false; 
 });
 ```
-In some cases you will need the same Auth Handler for multiple Auth Handlers, to do this, pass an array of Auth Handler names instead of a single string.
+In some cases you will need the same Authentication Handler for multiple endpoint types, to do this, pass an array of Authentication Handler names instead of a single string.
 
 ```php
 $this->addAuthHandler(array('default', 'posts'), function($req, $res) {
@@ -37,7 +37,27 @@ $this->addAuthHandler(array('default', 'posts'), function($req, $res) {
 });
 ```
 
-**Note:**  Most of our included utility classes have an optional `exposeAPI` method which will create the API endpoints for you so you don't have to unless you need to override them.  Those Auth Handler names can be found in each respective utility class documentation under the API section. 
+## Rate Limit Handler
+
+To use rate limiting with our API we make use of Rate Limit Handlers for endpoints, here we can specify a 'default' handler and provide a [Rate Limiter Configuration](https://github.com/ianfoose/rest-stop-php/wiki/Config#rate-limiting).
+
+```php
+$this->addRateLimitHandler(array('default'), function($req, $res) {
+    $rateLimiter = new RateLimiter();
+    return $rateLimiter->rateLimitByIP();
+});
+```
+
+In some cases you will need the same Rate Limit Handler for multiple endpoint types, to do this, pass an array of Rate Limit Handler names instead of a single string.
+
+```php
+$this->addRateLimitHandler(array('default', 'posts'), function($req, $res) {
+    $rateLimiter = new RateLimiter();
+    return $rateLimiter->rateLimitByIP();
+});
+```
+
+**Note:**  Most of our included modules have an optional `exposeAPI` method which will create the API endpoints for you so you don't have to unless you need to override them.  Those Auth Handler names can be found in each respective utility class documentation under the API section. 
 
 To secure your endpoint(s) refer to [Endpoint Security](https://github.com/ianfoose/php-rest-api/wiki/Endpoints#secure-endpoints) To secure an endpoint, add a handler when constructing it.  If you pass `true` as the auth handler it will automatically use the default handler, if no default handler exists it will fail and prevent access to the endpoint.  You can also use a named handler such as `posts` or `secure` instead of `true`.
 
