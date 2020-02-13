@@ -71,11 +71,11 @@ if($tokenServices->validateRefreshToken($token)) {
 
 This method must be called with an instance of the 'TokenServices' class.
 
-This method returns an array with a new token and refresh token if all conditions are met.
+This method returns an array with a new token and refresh token if all conditions are met.  The following parameters are optional, the second parameter is the new tokens expiration time, this will default to 5 minutes from creation, the next optional parameter is to regenerate the refresh token used to invalidate it, if set to true you may provide the last optional parameter which specifies the new refresh token's expiration time which defaults to 1 hour from regeneration.
 
 ```php
 try {
-  $tokenSet = $tokenServices->refreshToken($token);
+  $tokenSet = $tokenServices->refreshToken($token, '+5 Minutes', true, '+1 Hour');
   
   echo $tokenSet['token']; // new token
   echo $tokenSet['refresh_token']; // new refresh token
