@@ -10,16 +10,16 @@ A typical config.json
 	"log_errors": true,
 	"database": {
 		"type": "mysql",
-		"url": "localhost",
+		"host": "localhost",
 		"port": 3306,
 		"user": "root",
 		"password": "root",
 		"db": "sakila",
 		"limit": 40
 	},
-	"dev-database": {
+	"development-database": {
 		"type": "mysql",
-		"url": "localhost",
+		"host": "localhost",
 		"port": 3306,
 		"user": "root",
 		"password": "root",
@@ -34,7 +34,8 @@ A typical config.json
 		"errors": true,
 		"display_warnings": false
 	},
-	"cors": "Access-Control-Allow-Origin: *",
+	"cors": "*",
+	"methods": "GET PUT POST DELETE OPTIONS",
 	"notifications": { },
 	"email": { },
 	"tokens": {
