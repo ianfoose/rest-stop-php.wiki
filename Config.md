@@ -8,6 +8,7 @@ A typical config.json
 {
 	"name": "My API",
 	"log_errors": true,
+        "error_log": "",
 	"database": {
 		"type": "mysql",
 		"host": "localhost",
@@ -59,6 +60,12 @@ The name of your site or api, useful for logging and debugging.
 
 `"name": "My API"`
 
+## Error Logging
+
+The "log_errors" key is a boolean flag to determine if errors should be logged.  This flag is automatically set depending on your environment but may be overridden here.
+
+The "error_log" key stores a path to your error log file if you prefer to use a different file than the default PHP error log.
+
 ## Database
 
 The database portion of the config file is used for connecting to the database.  Some options are optional while others are required.  When in development it is a best practice to have a database dedicated for development only, this may be hosted local or remote.  In order to access it all you have to do is copy the database block of JSON and change the key from "database" to "dev-database", the API will automatically use this is the environment key is set to "development.  If you are using the "dev-database" configs and only need to change a few properties such as the username and or DB host then just include the differences and the API will merge the development configs with the production configs.
@@ -92,7 +99,7 @@ This configuration key is optional but needs to be set if you change the name of
 
 ## Environment
 
-The environment option provides an easy interface for deploying for production or debugging.  
+The environment option provides an easy interface for deploying for production or debugging, the 2 common environments are **development** and **production**, however you may specify your own "environment" name and create properties that are prefixed with the environment name.  For example the "database" property block will be prefixed with your environment name such as "development" or "qa" to become "development-database" and "qa-database" respectively and will only be used when the environment property is set to that environment name.
 
 ### Development
 
@@ -105,6 +112,22 @@ When "development" is set error logging is disabled and errors are sent to the c
 When "production" is set error logging is enabled and errors are not sent to the client, while you can develop with this option on it is much harder to trace bugs.
 
 `"environment": "production",`
+
+## CORS
+
+Currently CORS is supported on a global level only for all API endpoints.
+
+## CORS Hosts
+
+This property may be a string or array of allowed hosts.  By default all hosts are allowed, it's recommended to lock down access to your API by properly configuring your CORS hosts.  See https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS for more details.
+
+`"cors":"*",`
+or
+`"cors":["http://localhost","http://localhost:3000"],`
+
+## Methods
+
+The key "methods" controls which methods are allowed, by default all are allowed, modify these to suit your needs.
 
 ### HTTP Status Codes
 
