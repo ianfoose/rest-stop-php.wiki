@@ -57,7 +57,7 @@ to prevent SQL injections, use the parameters array to pass parameters to the qu
 
 ```php
 try {
-    $result = $dataHelper->query("SELECT * FROM users WHERE id=:id",array(':id'=>1);
+    $result = $dataHelper->query("SELECT * FROM users WHERE id=:id", array(':id'=>1);
     $result = $result->fetch();
     echo $result['id'];
 } catch (Exception $e) {
@@ -70,11 +70,11 @@ then error logging will work automatically.
 
 ### Finding one row of data
 
-To find a single row of data use the 'find' method.
+To find a single row of data use the 'find' method.  This method will throw an exception if the item is not found, pass 'false' as the last parameter if you do not wish an exception to be thrown.
 
 ```php
 try {
-    if($dataHelper->find('*',array('id' => $id), $tableName,'Not found message')) {
+    if($dataHelper->find('*',array('id' => $id), $tableName, 'Not found message')) {
         echo 'Item exists';
     } else {
         echo 'Item does not exist';
@@ -114,7 +114,7 @@ try {
     $users = $dataHelper->query("SELECT id FROM users");
      
     while($user = $users->fetch()) {
-        if($dataHelper->query("DELETE FROM useres WHERE id=:id",array(':id'=>$user['id']))) {
+        if($dataHelper->query("DELETE FROM useres WHERE id=:id", array(':id'=>$user['id']))) {
             if($dataHelper->commit()) {
                 echo 'Query Successful';
             }
