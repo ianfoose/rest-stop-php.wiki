@@ -8,7 +8,25 @@ The PHP script [manage_db.php](https://github.com/ianfoose/rest-stop-php/blob/ma
 * install - runs database scripts for API and included API Modules.
 * update - runs updates.sql scripts for API and included API Modules.
 
-### Database Scope:
+### Database Options:
 * base - if specified only runs the base database and updates script, leave blank if you would like all scripts to run including API Modules.
+* backup - if specified this will make a backup sql file of your current API database before performing database operations.
+
+## Install
+
+```php manage_db.php install```
+
+### Base Database Only
+
+```php manage_db.php install base```
+
+## Update
+
+```php manage_db.php update```
+
+## Backup
+
+```php manage_db.php <install|update> backup
+
 
 
