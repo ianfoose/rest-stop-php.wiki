@@ -26,7 +26,7 @@ The PHP script [manage_db.php](https://github.com/ianfoose/rest-stop-php/blob/ma
 
 ## Backup
 
-```php manage_db.php <install|update> backup
+```php manage_db.php <install|update> backup```
 
 
 
