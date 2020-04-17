@@ -2,6 +2,10 @@
 
 The [config.json](https://github.com/ianfoose/rest-stop-php/blob/master/v1/config.json) file lives at the root of your API directory, this contains all your settings such as timezone, database connection, and tables names.
 
+## Environment Specific Configuration
+
+The default environment value is 'dev', this is to prevent any production level changes from taking place, the production environment identifier is 'prod'.  See the below section on "Environment" to setup your config file for multiple environments.
+
 A typical config.json
 
 ```
@@ -99,19 +103,19 @@ This configuration key is optional but needs to be set if you change the name of
 
 ## Environment
 
-The environment option provides an easy interface for deploying for production or debugging, the 2 common environments are **development** and **production**, however you may specify your own "environment" name and create properties that are prefixed with the environment name.  For example the "database" property block will be prefixed with your environment name such as "development" or "qa" to become "development-database" and "qa-database" respectively and will only be used when the environment property is set to that environment name.
+The environment option provides an easy interface for deploying for production or debugging, the 2 common environments are **dev** and **prod**, however you may specify your own "environment" name and create properties that are prefixed with the environment name.  For example the "database" property block will be prefixed with your environment name such as "dev" or "qa" to become "dev-database" and "qa-database" respectively and will only be used when the environment property is set to that environment name.
 
 ### Development
 
-When "development" is set error logging is disabled and errors are sent to the client.
+When "dev" is set error logging is disabled and errors are sent to the client.
 
-`"environment": "development"`
+`"environment": "dev"`
 
 ### Production
 
-When "production" is set error logging is enabled and errors are not sent to the client, while you can develop with this option on it is much harder to trace bugs.
+When "prod" is set error logging is enabled and errors are not sent to the client, while you can develop with this option on it is much harder to trace bugs.
 
-`"environment": "production",`
+`"environment": "prod",`
 
 ## CORS
 
