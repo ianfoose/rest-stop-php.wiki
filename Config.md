@@ -2,6 +2,8 @@
 
 The [config.json](https://github.com/ianfoose/rest-stop-php/blob/master/v1/config.json) file lives at the root of your API directory, this contains all your settings such as timezone, database connection, and tables names.
 
+You may want to consider adding this file to your **.gitignore** file as it contains sensitive/platform specific information, do this if required or if you will be providing a different configuration on the server.
+
 ## Environment Specific Configuration
 
 The default environment value is 'dev', this is to prevent any production level changes from taking place, the production environment identifier is 'prod'.  See the below section on "Environment" to setup your config file for multiple environments.
