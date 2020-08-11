@@ -123,7 +123,7 @@ When "prod" is set error logging is enabled and errors are not sent to the clien
 
 Currently CORS is supported on a global level only for all API endpoints.
 
-## CORS Hosts
+### CORS Hosts
 
 This property may be a string or array of allowed hosts.  By default all hosts are allowed, it's recommended to lock down access to your API by properly configuring your CORS hosts.  See https://developer.mozilla.org/en-US/docs/Web/HTTP/CORS for more details.
 
