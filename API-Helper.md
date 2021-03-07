@@ -119,14 +119,18 @@ $activity = $apiHelper->getActivityLog($activityID);
 
 ### Get Activity Count
 
+You can use the **strict** flag to only match filter values, if not set or set to **false** data including all filter values will be returned. 
+
 ```php
-$activityCount = $apiHelper->getActivityCount($filters);
+$activityCount = $apiHelper->getActivityCount($filters, strict);
 ```
 
 ### Get Activity Logs
 
+You can use the **strict** flag to only match filter values, if not set or set to **false** data including all filter values will be returned. 
+
 ```php
-$activity = getActivity($filters, $direction, $offset, $limit);
+$activity = getActivity($filters, $strict, $direction, $offset, $limit);
 ```
 
 ### Dates
